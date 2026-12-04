@@ -24,12 +24,26 @@
 </section>
 
 <section class="section paper" id="map">
-  <div class="inner contact-grid">
-    <div class="prose">
-      <h2>오시는 길</h2>
-      <p><strong>{{ site.company.address }}</strong><br />{{ site.company.directions }}, 오른쪽 방향에 파인가든이 있습니다.</p>
-      <p>전화 {{ site.company.tel }} · 팩스 {{ site.company.fax }}</p>
-      <p><a href="https://map.naver.com/p/search/{{ site.company.address|urlencode }}" rel="noopener">네이버 지도에서 보기 →</a></p>
+  <div class="inner">
+    <span class="eyebrow">LOCATION</span>
+    <h2 class="sec-title">오시는 길</h2>
+    <div class="map-wrap">
+      <div class="map-frame">
+        <iframe title="파인가든 위치 지도" src="https://maps.google.com/maps?q={{ site.company.address|urlencode }}&hl=ko&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="map-info">
+        <dl>
+          <dt>주소</dt><dd>{{ site.company.address }}</dd>
+          <dt>찾아오기</dt><dd>{{ site.company.directions }}, 오른쪽 방향</dd>
+          <dt>전화</dt><dd><a href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a></dd>
+          <dt>팩스</dt><dd>{{ site.company.fax }}</dd>
+        </dl>
+        <div class="map-btns">
+          <a class="btn btn-kakao" href="https://map.kakao.com/link/map/{{ site.company.kakao_place }}" target="_blank" rel="noopener">카카오맵에서 보기</a>
+          <a class="btn btn-line" href="https://map.kakao.com/link/to/{{ site.company.kakao_place }}" target="_blank" rel="noopener">카카오맵 길찾기</a>
+          <a class="btn btn-line" href="https://map.naver.com/p/search/{{ site.company.address|urlencode }}" target="_blank" rel="noopener">네이버 지도</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

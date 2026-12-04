@@ -15,6 +15,8 @@ company:
   tel: 02-443-8272
   fax: 02-443-8273
   email: fine21@hanmail.net
+  # 카카오맵 장소 번호 (place.map.kakao.com/12097968)
+  kakao_place: 12097968
 
 # 첫 화면 사진 모자이크에 쓸 제품 (content/products 의 파일 이름, 5개)
 # 첫 번째가 가장 크게 나옵니다. 사진을 누르면 그 제품 페이지로 이동합니다.

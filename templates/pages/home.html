@@ -1,136 +1,61 @@
 {% extends "base.html" %}
-{% from "_macros.html" import sign_icon %}
+{% block bodyclass %}is-home{% endblock %}
+{% macro placeholder_art(slug) -%}
+{% if slug == 'smart' -%}
+<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#E3EBE4"/><rect x="56" y="58" width="8" height="52" fill="#6B4A31"/><rect x="34" y="20" width="52" height="44" rx="6" fill="#2F5D46"/><rect x="42" y="28" width="20" height="20" rx="2" fill="#fff"/><rect x="45" y="31" width="5" height="5" fill="#2F5D46"/><rect x="54" y="31" width="5" height="5" fill="#2F5D46"/><rect x="45" y="40" width="5" height="5" fill="#2F5D46"/><rect x="53" y="39" width="3" height="3" fill="#2F5D46"/><rect x="66" y="30" width="14" height="3" rx="1.5" fill="#CFE0D2"/><rect x="66" y="37" width="10" height="3" rx="1.5" fill="#CFE0D2"/><rect x="42" y="53" width="38" height="3" rx="1.5" fill="#CFE0D2"/></svg>
+{%- else -%}
+<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#E3EBE4"/><rect x="24" y="78" width="72" height="26" rx="4" fill="#B07A4F"/><path d="M60 80 C40 70 32 48 40 30 C52 42 58 58 60 80 Z" fill="#4F8160"/><path d="M60 80 C80 68 90 48 82 28 C68 40 62 58 60 80 Z" fill="#2F5D46"/><path d="M60 80 C56 60 58 40 64 22 C70 40 66 62 60 80 Z" fill="#6E9F7B"/></svg>
+{%- endif %}
+{%- endmacro %}
 {% block main %}
-<section class="hero">
-  <div class="inner">
-    <div class="hero-text">
-      <span class="eyebrow">GARDEN SIGN · WOOD SIGN · PLANT LABEL</span>
-      <h1>정원과 숲에 어울리는<br />나무 사인을 만듭니다</h1>
-      <p>식물원·수목원·공공기관의 안내판과 식물라벨을 디자인부터 제작, 납품·시공까지 직접 책임집니다. 식물 이름을 몰라도 수종조사부터 함께합니다.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="{{ base }}/contact.html">견적 문의하기</a>
-        <a class="btn btn-line" href="{{ base }}/products/">제품 둘러보기</a>
-      </div>
-      <p class="hero-links">{% for c in categories %}<a href="{{ base }}/products/?cat={{ c.name|urlencode }}">{{ c.name }}</a>{% endfor %}</p>
+<section class="home">
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      {% for p in hero[:3] %}<img src="{{ p.image }}" alt="" class="{% if loop.first %}on{% endif %}" />{% endfor %}
     </div>
-    <div class="hero-art">
-      <div class="hero-mosaic">
-        {% for p in hero %}
-        <a class="m m{{ loop.index }}" href="{{ p.url }}"><img src="{{ p.image }}" alt="{{ p.sub }} {{ p.title }} 시공 사진" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} /></a>
-        {% endfor %}
-        <div class="hero-badge" aria-hidden="true">
-          <span class="badge-mark">✓</span>
-          <span><b>디자인 · 제작 · 시공</b>한곳에서 책임집니다</span>
-        </div>
+    <div class="inner hero-text">
+      <p class="eyebrow">GARDEN SIGN &amp; PLANT LABEL</p>
+      <h1>{{ site.slogan }}</h1>
+      <p class="lead">{{ site.slogan_sub }}</p>
+      <div class="hero-btns">
+        <a class="btn btn-light" href="{{ base }}/portfolio/">포트폴리오 보기</a>
+        <a class="btn btn-line-light" href="{{ base }}/contact.html">견적문의</a>
       </div>
     </div>
   </div>
-</section>
 
-<section class="trust" aria-label="파인가든 한눈에 보기">
-  <div class="inner">
-    <div class="trust-grid">
-      <a class="trust-card" href="{{ base }}/products/">
-        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-        <span class="t-label">보유 제품</span>
-        <b class="t-num">{{ products|length }}<small>종</small></b>
-        <span class="t-desc">안내판 · 식물라벨 · 상패까지 한눈에</span>
-      </a>
-      <a class="trust-card" href="{{ base }}/process.html">
-        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span>
-        <span class="t-label">제작 기간</span>
-        <b class="t-num">7~15<small>일</small></b>
-        <span class="t-desc">디자인 확정 후, 소재에 따라</span>
-      </a>
-      <a class="trust-card" href="{{ base }}/faq.html">
-        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-10"/></svg></span>
-        <span class="t-label">식물 전문가</span>
-        <b class="t-num">수종조사</b>
-        <span class="t-desc">식물 이름을 몰라도 시작할 수 있어요</span>
-      </a>
-      <a class="trust-card" href="{{ base }}/about.html">
-        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg></span>
-        <span class="t-label">진행 방식</span>
-        <b class="t-num">원스톱</b>
-        <span class="t-desc">상담 · 디자인 · 제작 · 시공을 한곳에서</span>
-      </a>
-    </div>
+  <div class="inner home-cards">
+    {% for c in categories %}
+    <a class="cat-card" href="{{ c.url }}">
+      <span class="cat-circle">{% if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy" />{% else %}{{ placeholder_art(c.slug) }}{% endif %}</span>
+      <span class="cat-text">
+        <small>{{ c.en }}</small>
+        <b>{{ c.name }}</b>
+        <i></i>
+        <span>{{ c.card }}</span>
+      </span>
+    </a>
+    {% endfor %}
   </div>
-</section>
 
-<section class="section paper">
-  <div class="inner">
-    <div class="sec-head">
-      <div><span class="eyebrow">PRODUCTS</span><h2 class="sec-title">주요 제품</h2></div>
-      <a class="more" href="{{ base }}/products/">전체 제품 보기 →</a>
-    </div>
-    <div class="grid">
-      {% for c in categories %}
-      <a class="card" href="{{ base }}/products/?cat={{ c.name|urlencode }}">
-        <div class="card-img">{% if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy" />{% else %}{{ sign_icon('', c.name) }}{% endif %}</div>
-        <div class="card-body">
-          <h3>{{ c.name|replace('·', ' · ') }}</h3>
-          <p>{{ c.summary }}</p>
-          <span class="tag">{% if c.count %}제품 {{ c.count }}점{% else %}맞춤 상담{% endif %}</span>
-        </div>
-      </a>
+  <div class="inner home-dl">
+    <span class="dl-label">DOWNLOAD</span>
+    <ul>
+      {% for d in downloads[:3] %}
+      <li>{% if d.file %}<a href="{{ d.file }}" download>{% else %}<a href="{{ base }}/downloads/">{% endif %}
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ d.kind }}</span><em>{{ d.title }}</em></a></li>
       {% endfor %}
-    </div>
+    </ul>
+    <a class="dl-more" href="{{ base }}/downloads/">자료실 전체 →</a>
   </div>
 </section>
-
-<section class="section dark" id="about">
-  <div class="inner">
-    <span class="eyebrow">WHY FINEGARDEN</span>
-    <h2 class="sec-title">나무와 꽃을 키우는 일에서 시작한<br />가든사인 전문기업</h2>
-    <p class="sec-lead">조경 설계·시공·관리 경험을 바탕으로, 사인이 놓일 자리와 주변 환경에 가장 잘 맞는 재질과 디자인을 제안합니다.</p>
-    <div class="points">
-      <div class="point"><span class="num">01</span><h3>합리적인 가격</h3><p>디자인과 생산을 한곳에서 하는 원스톱 체계로 중간 유통 마진과 공정을 줄였습니다.</p></div>
-      <div class="point"><span class="num">02</span><h3>손으로 완성하는 품질</h3><p>건조한 원목을 재단·샌딩한 뒤 세필로 하나하나 도색하고 방수·방풍 처리합니다.</p></div>
-      <div class="point"><span class="num">03</span><h3>식물 전문가의 신뢰</h3><p>수목보호·식물분류·디자인 전문가가 함께해 수종조사부터 시공까지 맡을 수 있습니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="inner">
-    <div class="sec-head">
-      <div><span class="eyebrow">PROCESS</span><h2 class="sec-title">주문 · 제작 과정</h2><p class="sec-lead">제작 기간은 소재에 따라 약 7~15일입니다.</p></div>
-      <a class="more" href="{{ base }}/process.html">제작안내 자세히 →</a>
-    </div>
-    {% include "_steps.html" %}
-  </div>
-</section>
-
-<section class="section paper" id="cases">
-  <div class="inner">
-    <div class="sec-head">
-      <div><span class="eyebrow">REFERENCES</span><h2 class="sec-title">납품 사례</h2><p class="sec-lead">개인 정원부터 식물원, 공공기관까지 함께했습니다.</p></div>
-      {% if cases %}<a class="more" href="{{ base }}/cases/">사례 더 보기 →</a>{% endif %}
-    </div>
-    {% if cases %}
-    <div class="grid">
-      {% for c in cases[:3] %}
-      <a class="card" href="{{ c.url }}">
-        <div class="card-img">{% if c.image %}<img src="{{ c.image }}" alt="" loading="lazy" />{% else %}현장 사진{% endif %}</div>
-        <div class="card-body"><span class="tag">{{ c.client_type }}{% if c.year %} · {{ c.year }}{% endif %}</span><h3>{{ c.title }}</h3><p>{{ c.products }}</p></div>
-      </a>
-      {% endfor %}
-    </div>
-    {% else %}
-    <p class="empty">납품 사례를 준비하고 있습니다.</p>
-    {% endif %}
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="inner faq-wrap">
-    <div><span class="eyebrow">FAQ</span><h2 class="sec-title">자주 묻는 질문</h2><p class="sec-lead"><a href="{{ base }}/faq.html">전체 질문 보기 →</a></p></div>
-    <div class="faq-list">
-      <details open><summary>나무와 꽃의 이름을 모르는데 어떻게 하죠?</summary><p>걱정하지 않으셔도 됩니다. 파인가든은 수목보호·식물분류 전문가가 함께해 식물조사(수종조사)부터 디자인, 시공까지 도와드립니다.</p></details>
-      <details><summary>나무 간판은 왜 비싼가요?</summary><p>원목 제재와 건조, 재단·샌딩, 도색, 방수·방풍 처리까지 대부분 수작업으로 이뤄지기 때문입니다.</p></details>
-      <details><summary>주문 전에 무엇을 정해 두면 좋을까요?</summary><p>설치 목적과 장소, 주변과의 조화, 내용, 비용, 수량, 크기, 디자인을 미리 생각해 두시면 상담이 빨라집니다.</p></details>
-    </div>
-  </div>
-</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const imgs = document.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
+  let i = 0; setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 5500);
+})();
+</script>
 {% endblock %}

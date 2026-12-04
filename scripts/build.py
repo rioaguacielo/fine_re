@@ -105,7 +105,9 @@ def load_products(site, base):
             "sub": sub,
             "size": str(meta.get("size") or "").strip(),
             "material": str(meta.get("material") or "").strip(),
+            "place": str(meta.get("place") or "").strip(),
             "image": url_of(meta.get("image"), base),
+            "images": [url_of(x, base) for x in (meta.get("images") or []) if x],
             "html": to_html(body, base),
             "order": meta.get("order"),
             "url": f"{base}/products/{f.stem}/",
@@ -135,14 +137,32 @@ def load_cases(site, base):
             "slug": f.stem,
             "title": str(meta.get("title") or f.stem),
             "client_type": str(meta.get("client_type") or ""),
+            "category": str(meta.get("category") or ""),
+            "place": str(meta.get("place") or ""),
+            "images": [url_of(x, base) for x in (meta.get("images") or []) if x],
             "products": str(meta.get("products") or ""),
             "date": date,
             "year": date.year if date.year > 1970 else "",
             "image": image,
             "html": html,
-            "url": f"{base}/cases/{f.stem}/",
+            "url": f"{base}/portfolio/{f.stem}/",
         })
     items.sort(key=lambda p: p["date"], reverse=True)
+    return items
+
+
+def load_downloads(base):
+    items = []
+    d = ROOT / "content" / "downloads"
+    for f in sorted(d.glob("*.md")) if d.exists() else []:
+        meta, body = read_md(f)
+        if meta.get("draft"):
+            continue
+        file = url_of(meta.get("file"), base)
+        ext = (str(meta.get("file") or "").rsplit(".", 1)[-1].upper() if meta.get("file") else "")
+        items.append({"title": str(meta.get("title") or f.stem), "kind": str(meta.get("kind") or "자료"),
+                      "date": parse_date(meta.get("date")), "file": file, "ext": ext})
+    items.sort(key=lambda x: x["date"], reverse=True)
     return items
 
 
@@ -156,17 +176,34 @@ def main():
     categories = []
     for c in site["categories"]:
         in_cat = [p for p in products if p["category"] == c["name"]]
-        subs = [s for s in c["subs"] if any(p["sub"] == s for p in in_cat)]
+        subs = [{"name": s, "count": sum(1 for p in in_cat if p["sub"] == s)} for s in c["subs"]]
+        subs = [s for s in subs if s["count"]]
         cover = next((p["image"] for p in in_cat if p["image"]), None)
-        categories.append({**c, "count": len(in_cat), "subs_used": subs, "cover": cover})
+        cover_file = c.get("cover")
+        if cover_file:
+            cover = url_of(cover_file, base)
+        categories.append({**c, "count": len(in_cat), "subs_used": subs, "cover": cover,
+                           "url": f"{base}/products/{c['slug']}/"})
+    cat_by_name = {c["name"]: c for c in categories}
 
     by_slug = {p["slug"]: p for p in products}
     hero = [by_slug[s] for s in site.get("hero_products") or [] if s in by_slug and by_slug[s]["image"]]
     if len(hero) < 5:
         hero += [p for p in products if p["image"] and p not in hero][: 5 - len(hero)]
 
+    # 포트폴리오: 납품사례가 아직 없으면 제품 사진으로 채웁니다.
+    portfolio = [{**c, "en": cat_by_name.get(c["category"], {}).get("en", "PROJECT")} for c in cases]
+    portfolio_is_fallback = not portfolio
+    if portfolio_is_fallback:
+        for p in products:
+            if p["image"]:
+                portfolio.append({"title": p["title"], "category": p["category"], "place": p["place"] or (p["sub"] if p["sub"] != p["title"] else p["category"]),
+                                  "image": p["image"], "url": p["url"], "en": cat_by_name.get(p["category"], {}).get("en", "")})
+    downloads = load_downloads(base)
     common = {"site": site, "hero": hero, "has_logo": (ROOT / "images" / "logo.png").exists(), "base": base, "build_id": build_id, "categories": categories,
-              "products": products, "cases": cases, "year": dt.datetime.now(KST).year}
+              "products": products, "cases": cases, "year": dt.datetime.now(KST).year,
+              "cat_by_name": cat_by_name, "portfolio": portfolio, "portfolio_is_fallback": portfolio_is_fallback,
+              "downloads": downloads}
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -188,17 +225,32 @@ def main():
         if (ROOT / "templates" / "pages" / f"{name}.html").exists():
             write(out, env.get_template(f"pages/{name}.html").render(nav=nav, **common))
 
-    # 제품
-    write("products/index.html", env.get_template("products.html").render(nav="products", **common))
-    for i, p in enumerate(products):
+    # 제품: 분류별 목록 + 상세
+    write("products/index.html", env.get_template("products_all.html").render(nav="", **common))
+    for c in categories:
+        items = [p for p in products if p["category"] == c["name"]]
+        key = next((n["key"] for n in site["nav"] if n.get("category") == c["name"]), "labels")
+        write(f"products/{c['slug']}/index.html",
+              env.get_template("products.html").render(nav=key, cat=c, items=items, **common))
+    for p in products:
+        c = cat_by_name.get(p["category"], categories[0])
+        key = next((n["key"] for n in site["nav"] if n.get("category") == c["name"]), "labels")
         same = [q for q in products if q["sub"] == p["sub"] and q["category"] == p["category"] and q["slug"] != p["slug"]][:4]
+        gallery = [x for x in [p["image"]] + p["images"] if x]
         write(f"products/{p['slug']}/index.html",
-              env.get_template("product.html").render(nav="products", product=p, related=same, **common))
+              env.get_template("product.html").render(nav=key, product=p, cat=c, gallery=gallery, related=same, **common))
 
-    # 납품사례
-    write("cases/index.html", env.get_template("cases.html").render(nav="cases", **common))
+    # 포트폴리오
+    write("portfolio/index.html", env.get_template("portfolio.html").render(nav="portfolio", **common))
     for c in cases:
-        write(f"cases/{c['slug']}/index.html", env.get_template("case.html").render(nav="cases", case=c, **common))
+        gallery = [x for x in [c["image"]] + c["images"] if x]
+        write(f"portfolio/{c['slug']}/index.html",
+              env.get_template("case.html").render(nav="portfolio", case=c, gallery=gallery, **common))
+    # 옛 주소(/cases/)로 들어오면 포트폴리오로
+    write("cases/index.html", f'<!doctype html><meta charset=utf-8><meta http-equiv="refresh" content="0;url={base}/portfolio/"><link rel="canonical" href="{base}/portfolio/">')
+
+    # 자료실
+    write("downloads/index.html", env.get_template("downloads.html").render(nav="contact", **common))
 
     print(f"built {len(products)} products, {len(cases)} cases -> {OUT}")
 

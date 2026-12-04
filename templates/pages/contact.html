@@ -1,48 +1,63 @@
 {% extends "base.html" %}
 {% block title %}견적문의 | {% endblock %}
-{% block cta %}{% endblock %}
 {% block main %}
-<section class="page-head"><div class="inner">
-  <div class="crumb"><a href="{{ base }}/">홈</a> › 견적문의</div>
-  <h1>견적문의</h1>
-  <p>아래 양식으로 문의를 남겨 주시거나 전화로 연락 주세요.</p>
-</div></section>
+<section class="sub-hero plain"><div class="inner"><p class="eyebrow">CONTACT</p><h1>견적문의</h1><p>남겨 주신 내용을 확인하고 담당자가 연락드립니다. 급한 문의는 {{ site.company.tel }}로 전화 주세요.</p></div></section>
 
 <section class="section">
-  <div class="inner contact-grid">
-    <div class="contact-card">
-      <h2>연락처</h2>
-      <dl>
-        <dt>전화</dt><dd><a href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a></dd>
-        <dt>팩스</dt><dd>{{ site.company.fax }}</dd>
-        <dt>이메일</dt><dd><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></dd>
-        <dt>주소</dt><dd>{{ site.company.address }}<br /><span style="font-weight:400;color:var(--muted)">{{ site.company.directions }}</span></dd>
-      </dl>
-    </div>
-    <div class="contact-card">
-      <h2>온라인 견적 문의</h2>
-      <p style="margin:0 0 20px;color:var(--text)">남겨 주신 내용을 확인한 뒤 연락드리겠습니다.</p>
-      <form class="inquiry" id="inquiry" action="{{ site.form_action }}" method="POST">
-        <input type="hidden" name="site" value="{{ site.form_site }}" />
-        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-        <div class="f-row">
-          <label><span>성함 · 업체명 <span class="req">*</span></span><input name="name" required autocomplete="name" /></label>
-          <label><span>연락처 또는 이메일 <span class="req">*</span></span><input name="contact" required autocomplete="tel" /></label>
+  <div class="inner narrow">
+    <form class="inquiry" id="inquiry" action="{{ site.form_action }}" method="POST" novalidate>
+      <input type="hidden" name="site" value="{{ site.form_site }}" />
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+      <fieldset class="f-box">
+        <legend>연락처 정보</legend>
+        <div class="f-grid4">
+          <label><span>담당자명 <i class="req">*</i></span><input name="name" required autocomplete="name" placeholder="홍길동" /></label>
+          <label><span>회사·기관명</span><input name="org" autocomplete="organization" placeholder="(선택사항)" /></label>
+          <label><span>연락처 <i class="req">*</i></span><input name="phone" required type="tel" autocomplete="tel" placeholder="010-1234-5678" /></label>
+          <label><span>이메일 <i class="req">*</i></span><input name="email" required type="email" autocomplete="email" placeholder="example@email.com" /></label>
         </div>
-        <label><span>문의 제품</span>
-          <select name="type" id="f-type">
-            {% for c in categories %}<option>{{ c.name }}</option>{% endfor %}
-            <option>기타 · 잘 모르겠어요</option>
-          </select>
+      </fieldset>
+
+      <fieldset class="f-box">
+        <legend>설치 정보</legend>
+        <div class="f-grid2">
+          <label class="wide"><span>설치 장소</span><input name="place" placeholder="예) ○○시 ○○공원, 수목원 입구" /></label>
+          <label><span>희망 납기</span><input name="due" type="date" /></label>
+          <label class="wide"><span>수량 · 크기</span><input name="qty" placeholder="예) 종합안내판 1개(1200×900mm), 식물표찰 80개" /></label>
+          <label><span>예산</span><input name="budget" placeholder="(선택사항)" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="f-box">
+        <legend>문의 제품 <small>여러 개 고를 수 있어요</small></legend>
+        <div class="f-pick" id="pick">
+          {% for c in categories %}
+          <label class="pick"><input type="checkbox" name="type" value="{{ c.name }}" /><span><b>{{ c.name }}</b><small>{{ c.en }}</small></span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="f-box">
+        <legend>문의 내용 <i class="req">*</i></legend>
+        <textarea name="message" id="f-message" rows="7" required placeholder="용도와 설치 환경(실내·실외), 원하시는 소재나 디자인, 참고할 제품 코드 등을 적어 주세요."></textarea>
+      </fieldset>
+
+      <fieldset class="f-box">
+        <legend>참고 이미지 <small>선택 · 최대 5개 · 각 10MB 이하</small></legend>
+        <label class="drop" id="drop">
+          <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple />
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>클릭하거나 사진을 끌어다 놓으세요</b><small>JPG, PNG, WebP</small>
         </label>
-        <label><span>문의 내용 <span class="req">*</span></span>
-          <textarea name="message" id="f-message" rows="7" required placeholder="설치 장소와 용도, 대략적인 크기와 수량, 희망 납기일을 적어 주시면 더 정확히 안내해 드립니다."></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary">문의 보내기</button>
-        <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    </div>
+        <ul class="thumbs" id="thumbs"></ul>
+      </fieldset>
+
+      <label class="agree"><input type="checkbox" id="agree" required /> <span><b>개인정보 수집 및 이용에 동의합니다. <i class="req">*</i></b><small>견적 상담을 위해 이름·연락처·이메일을 수집하며, 상담 외의 목적으로는 쓰지 않습니다.</small></span></label>
+
+      <button type="submit" class="btn btn-primary btn-wide">견적 문의 보내기</button>
+      <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 {% endblock %}
@@ -50,20 +65,41 @@
 <script>
 (() => {
   const f = document.getElementById('inquiry'), st = document.getElementById('f-status');
+  const UPLOAD = {{ 'true' if site.form_upload else 'false' }};
   const q = new URLSearchParams(location.search);
-  if (q.get('product')) {
-    const t = document.getElementById('f-type');
-    if (q.get('cat')) [...t.options].forEach(o => { if (o.text === q.get('cat')) o.selected = true; });
-    document.getElementById('f-message').value = '[' + q.get('product') + '] 제품 문의\n\n';
-  }
+  if (q.get('cat')) f.querySelectorAll('input[name=type]').forEach(c => { if (c.value === q.get('cat')) c.checked = true; });
+  if (q.get('product')) document.getElementById('f-message').value = '[' + q.get('product') + '] 제품 문의\n\n';
+
+  // 참고 이미지
+  const input = document.getElementById('files'), thumbs = document.getElementById('thumbs'), drop = document.getElementById('drop');
+  let files = [];
+  const draw = () => { thumbs.innerHTML = ''; files.forEach((fl, i) => { const li = document.createElement('li'); const im = document.createElement('img'); im.src = URL.createObjectURL(fl); im.alt = fl.name; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', fl.name + ' 빼기'); x.onclick = () => { files.splice(i, 1); draw(); }; li.append(im, x); thumbs.append(li); }); };
+  const add = list => { for (const fl of list) { if (files.length >= 5) { st.className = 'f-status err'; st.textContent = '참고 이미지는 5개까지 올릴 수 있어요.'; break; } if (!/^image\/(jpeg|png|webp)$/.test(fl.type)) continue; if (fl.size > 10 * 1024 * 1024) { st.className = 'f-status err'; st.textContent = fl.name + ' 파일이 10MB를 넘어요.'; continue; } files.push(fl); } draw(); };
+  input.addEventListener('change', () => { add(input.files); input.value = ''; });
+  ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => add(e.dataTransfer.files));
+  const b64 = fl => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(fl); });
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = f.querySelector('button'); btn.disabled = true; st.className = 'f-status'; st.textContent = '보내는 중입니다…';
+    const bad = [...f.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+    if (bad) { st.className = 'f-status err'; st.textContent = bad.id === 'agree' ? '개인정보 수집 및 이용에 동의해 주세요.' : '필수 항목(*)을 확인해 주세요.'; bad.focus(); return; }
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.className = 'f-status'; st.textContent = '보내는 중입니다…';
+    const fd = new FormData(f);
+    const types = fd.getAll('type').join(', '); fd.delete('type'); fd.set('type', types || '미선택');
+    fd.set('contact', fd.get('phone') + ' / ' + fd.get('email'));
+    const extra = ['org', 'place', 'due', 'qty', 'budget'].map(k => fd.get(k) ? `${({org:'회사·기관',place:'설치 장소',due:'희망 납기',qty:'수량·크기',budget:'예산'})[k]}: ${fd.get(k)}` : '').filter(Boolean).join('\n');
+    if (extra) fd.set('message', fd.get('message') + '\n\n' + extra);
+    if (files.length) {
+      if (UPLOAD) { for (let i = 0; i < files.length; i++) { fd.set('file' + (i + 1), await b64(files[i])); fd.set('file' + (i + 1) + '_name', files[i].name); fd.set('file' + (i + 1) + '_type', files[i].type); } }
+      else fd.set('message', fd.get('message') + `\n\n(참고 이미지 ${files.length}장 첨부 — 회신 메일로 받아 주세요)`);
+    }
     try {
-      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) });
-      const d = await r.json();
-      if (!d.ok) throw new Error();
-      f.reset(); st.className = 'f-status ok'; st.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.';
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(fd) });
+      const d = await r.json(); if (!d.ok) throw new Error();
+      f.reset(); files = []; draw(); st.className = 'f-status ok';
+      st.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.' + (!UPLOAD && fd.get('message').includes('참고 이미지') ? ' 참고 이미지는 회신 메일에 답장으로 보내 주세요.' : '');
     } catch (err) {
       st.className = 'f-status err'; st.textContent = '전송에 실패했습니다. 잠시 후 다시 시도하시거나 {{ site.company.tel }}로 전화 주세요.';
     } finally { btn.disabled = false; }

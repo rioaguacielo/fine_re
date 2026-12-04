@@ -5,64 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}{% endblock %}{{ site.title }}{% if site.draft %} (리뉴얼 시안){% endif %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}" />
-  <meta property="og:title" content="{{ site.title }} — 목재간판·우드사인·식물라벨" />
+  <meta property="og:title" content="{{ site.title }} — {{ site.slogan }}" />
   <meta property="og:description" content="{{ site.description }}" />
   <meta property="og:type" content="website" />
   {% if site.draft %}<meta name="robots" content="noindex" />{% endif %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="{{ base }}/css/style.css?v={{ build_id }}" />
 </head>
-<body>
+<body class="{% block bodyclass %}{% endblock %}">
   <a class="skip" href="#main">본문 바로가기</a>
-  {% if site.draft %}<div class="notice-bar">이 페이지는 홈페이지 <b>리뉴얼 시안</b>입니다. 현재 공식 사이트는 finegarden.net 입니다.</div>{% endif %}
-  <div class="topbar"><div class="inner">
-    <span>가든사인 전문기업 {{ site.title }}</span>
-    <span><a href="tel:{{ site.company.tel|replace('-', '') }}">전화 {{ site.company.tel }}</a> · <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></span>
-  </div></div>
+  {% if site.draft %}<div class="notice-bar">리뉴얼 <b>시안</b>입니다 · 현재 공식 사이트는 finegarden.net</div>{% endif %}
   <header class="site-header">
     <div class="inner">
       <a href="{{ base }}/" class="logo" aria-label="{{ site.title }} 홈">
-        {% if has_logo %}<img class="logo-img" src="{{ base }}/images/logo.png" alt="파인가든 finegarden" width="367" height="173" />{% else %}<span class="logo-mark" aria-hidden="true">f</span>
-        <span class="logo-text"><b>{{ site.brand }}</b><small>파인가든</small></span>{% endif %}
+        <img src="{{ base }}/images/logo.png" alt="파인가든 finegarden" width="367" height="173" />
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">메뉴</button>
-      <ul class="menu" id="menu">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="gnb"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
+      <nav class="gnb" id="gnb" aria-label="주 메뉴">
+        <ul>
         {% for item in site.nav %}
-        <li><a href="{{ base }}{{ item.url }}"{% if nav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% set c = cat_by_name.get(item.category) if item.category else none %}
+          <li class="gnb-item{% if item.cta %} is-cta{% endif %}">
+            <a class="gnb-link" href="{{ base }}{{ item.url }}"{% if nav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {% if c or item.children or item.portfolio %}
+            <div class="sub">
+              <ul>
+              {% if c %}
+                <li><a href="{{ c.url }}">전체 보기</a></li>
+                {% for s in c.subs_used %}<li><a href="{{ c.url }}#sub={{ s.name|urlencode }}">{{ s.name }}</a></li>{% endfor %}
+                {% for x in item.extra or [] %}{% set xc = cat_by_name.get(x) %}{% if xc %}<li class="sep"><a href="{{ xc.url }}">{{ xc.name }}</a></li>{% endif %}{% endfor %}
+              {% elif item.portfolio %}
+                <li><a href="{{ base }}/portfolio/">전체</a></li>
+                {% for cc in categories %}<li><a href="{{ base }}/portfolio/#cat={{ cc.name|urlencode }}">{{ cc.name }}</a></li>{% endfor %}
+              {% else %}
+                {% for ch in item.children %}<li><a href="{{ base }}{{ ch.url }}">{{ ch.label }}</a></li>{% endfor %}
+              {% endif %}
+              </ul>
+            </div>
+            {% endif %}
+          </li>
         {% endfor %}
-        <li class="cta"><a href="{{ base }}/contact.html"{% if nav == 'contact' %} aria-current="page"{% endif %}>견적문의</a></li>
-      </ul>
+        </ul>
+        <p class="gnb-tel"><a href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a></p>
+      </nav>
     </div>
   </header>
   <main id="main">
 {% block main %}{% endblock %}
   </main>
-  {% block cta %}
-  <section class="cta-band">
-    <div class="inner">
-      <div>
-        <h2>어떤 사인이 필요하신가요?</h2>
-        <p>설치 장소와 대략적인 크기·수량만 알려 주셔도 상담해 드립니다.</p>
-      </div>
-      <div class="btns">
-        <a class="btn btn-primary" href="{{ base }}/contact.html">견적 문의하기</a>
-        <a class="btn btn-line-light" href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a>
-      </div>
-    </div>
-  </section>
-  {% endblock %}
+  {% block footer %}
   <footer class="site-footer">
     <div class="inner">
-      <strong>{{ site.title }}</strong>
-      <span>대표 {{ site.company.ceo }} · 사업자등록번호 {{ site.company.bizno }}</span>
-      <span>{{ site.company.address }} ({{ site.company.directions }})</span>
-      <span>전화 {{ site.company.tel }} · 팩스 {{ site.company.fax }} · <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></span>
-      <span class="copy">© 2000–{{ year }} FineGarden. All rights reserved.{% if site.draft %} · 리뉴얼 시안{% endif %}</span>
+      <img class="f-logo" src="{{ base }}/images/logo.png" alt="" width="110" height="52" />
+      <div class="f-info">
+        <p><strong>{{ site.title }}</strong> 대표 {{ site.company.ceo }} · 사업자등록번호 {{ site.company.bizno }}</p>
+        <p>{{ site.company.address }} · 전화 {{ site.company.tel }} · 팩스 {{ site.company.fax }} · {{ site.company.email }}</p>
+        <p class="copy">© 2000–{{ year }} FineGarden. All rights reserved.{% if site.draft %} · 리뉴얼 시안{% endif %}</p>
+      </div>
+      <ul class="f-links">
+        <li><a href="{{ base }}/contact.html">견적문의</a></li>
+        <li><a href="{{ base }}/downloads/">자료실</a></li>
+        <li><a href="{{ base }}/faq.html">FAQ</a></li>
+      </ul>
     </div>
   </footer>
+  {% endblock %}
   <script>
-    const t = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
-    t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  (() => {
+    const t = document.querySelector('.menu-toggle'), g = document.getElementById('gnb');
+    t.addEventListener('click', () => { const o = document.body.classList.toggle('nav-open'); t.setAttribute('aria-expanded', o); });
+    // 휴대폰: 하위 메뉴가 있는 항목은 첫 탭에 펼치기
+    g.querySelectorAll('.gnb-item').forEach(li => {
+      const a = li.querySelector('.gnb-link');
+      if (!li.querySelector('.sub')) return;
+      a.addEventListener('click', e => {
+        if (window.matchMedia('(max-width: 960px)').matches && !li.classList.contains('open')) { e.preventDefault(); li.classList.add('open'); }
+      });
+    });
+  })();
   </script>
   {% block scripts %}{% endblock %}
 </body>

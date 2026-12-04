@@ -1,7 +1,7 @@
 ---
 title: "FG-AC-5"
-category: 식물라벨
-sub: 알루미늄라벨
+category: 식물표찰
+sub: 알루미늄표찰
 size: ""
 material: ""
 image: "/uploads/products/fg-ac-5.jpg"

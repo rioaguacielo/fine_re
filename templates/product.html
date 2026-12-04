@@ -1,40 +1,58 @@
 {% extends "base.html" %}
-{% from "_macros.html" import product_card, sign_icon %}
-{% block title %}{{ product.title }} | 제품 | {% endblock %}
-{% block description %}{{ product.title }} — {{ product.category }} {{ product.sub }} | {{ site.title }}{% endblock %}
+{% block title %}{{ product.title }} · {{ product.sub }} | {% endblock %}
+{% block description %}{{ product.title }} — {{ product.category }} {{ product.sub }}. {{ site.description }}{% endblock %}
 {% block main %}
-<section class="page-head"><div class="inner">
-  <div class="crumb"><a href="{{ base }}/">홈</a> › <a href="{{ base }}/products/">제품</a> › <a href="{{ base }}/products/?cat={{ product.category|urlencode }}">{{ product.category }}</a> › <a href="{{ base }}/products/?cat={{ product.category|urlencode }}&amp;sub={{ product.sub|urlencode }}">{{ product.sub }}</a></div>
-  <h1>{{ product.category|replace('·', ' · ') }}</h1>
-</div></section>
-
-<section class="section" style="padding-top:56px">
+<section class="section detail">
   <div class="inner">
-    <div class="product-detail">
-      <div class="product-photo">
-        {% if product.image %}<img src="{{ product.image }}" alt="{{ product.title }} 제품 사진" />{% else %}<span class="noimg">{{ sign_icon(product.sub, product.category) }}사진 준비 중</span>{% endif %}
+    <div class="crumbs"><a href="{{ base }}/">홈</a><span>›</span><a href="{{ cat.url }}">{{ cat.name }}</a><span>›</span><a href="{{ cat.url }}#sub={{ product.sub|urlencode }}">{{ product.sub }}</a></div>
+    <div class="detail-grid">
+      <div class="gallery" id="gallery">
+        <div class="g-main">
+          {% if gallery %}{% for g in gallery %}<img src="{{ g }}" alt="{{ product.title }} 사진 {{ loop.index }}" class="{% if loop.first %}on{% endif %}" />{% endfor %}
+          {% else %}<em class="g-empty">사진 준비 중</em>{% endif %}
+          {% if gallery|length > 1 %}<button class="g-prev" aria-label="이전 사진">‹</button><button class="g-next" aria-label="다음 사진">›</button>{% endif %}
+        </div>
+        {% if gallery|length > 1 %}<div class="g-thumbs">{% for g in gallery %}<button class="{% if loop.first %}on{% endif %}" aria-label="사진 {{ loop.index }}"><img src="{{ g }}" alt="" loading="lazy" /></button>{% endfor %}</div>{% endif %}
       </div>
-      <div class="product-info">
-        <span class="tag">{{ product.sub }}</span>
-        <h2>{{ product.title }}</h2>
-        <table class="spec">
-          <tr><th scope="row">분류</th><td>{{ product.category }} › {{ product.sub }}</td></tr>
-          <tr><th scope="row">크기</th><td>{{ product.size or '현장에 맞춰 맞춤 제작' }}</td></tr>
-          {% if product.material %}<tr><th scope="row">소재</th><td>{{ product.material }}</td></tr>{% endif %}
-        </table>
-        {% if product.html %}<div class="desc">{{ product.html|safe }}</div>{% else %}<p class="desc">문구, 크기, 색상은 설치 장소에 맞춰 조정할 수 있습니다. 자세한 사양은 문의해 주세요.</p>{% endif %}
-        <div class="btns">
-          <a class="btn btn-primary" href="{{ base }}/contact.html?product={{ product.title|urlencode }}&amp;cat={{ product.category|urlencode }}">이 제품으로 견적 문의</a>
-          <a class="btn btn-line" href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a>
+      <div class="info">
+        <p class="eyebrow">{{ cat.en }} · {{ product.sub }}</p>
+        <h1>{{ product.title }}</h1>
+        <dl class="spec">
+          <dt>분류</dt><dd>{{ product.category }} › {{ product.sub }}</dd>
+          <dt>설치장소</dt><dd>{{ product.place or '문의' }}</dd>
+          <dt>사이즈</dt><dd>{{ product.size or '현장에 맞춰 제작' }}</dd>
+          <dt>소재</dt><dd>{{ product.material or '문의' }}</dd>
+        </dl>
+        {% if product.html %}<div class="prose">{{ product.html|safe }}</div>{% endif %}
+        <p class="note">같은 디자인으로 문구·크기·색상을 바꿔 제작할 수 있습니다.</p>
+        <div class="info-btns">
+          <a class="btn btn-primary" href="{{ base }}/contact.html?product={{ product.title|urlencode }}&cat={{ product.category|urlencode }}">이 제품 견적문의</a>
+          <a class="btn btn-line" href="{{ cat.url }}#sub={{ product.sub|urlencode }}">목록으로</a>
         </div>
       </div>
     </div>
+
     {% if related %}
     <div class="related">
       <h2>같은 분류의 제품</h2>
-      <div class="product-grid">{% for p in related %}{{ product_card(p) }}{% endfor %}</div>
+      <div class="grid4">
+        {% for p in related %}
+        <a class="p-card" href="{{ p.url }}"><span class="p-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy" />{% else %}<em>사진 준비 중</em>{% endif %}</span><span class="p-cap"><b>{{ p.title }}</b><small>{{ p.sub }}</small></span></a>
+        {% endfor %}
+      </div>
     </div>
     {% endif %}
   </div>
 </section>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const g = document.getElementById('gallery'); const imgs = [...g.querySelectorAll('.g-main img')]; if (imgs.length < 2) return;
+  const th = [...g.querySelectorAll('.g-thumbs button')]; let i = 0;
+  const go = n => { i = (n + imgs.length) % imgs.length; imgs.forEach((x, k) => x.classList.toggle('on', k === i)); th.forEach((x, k) => x.classList.toggle('on', k === i)); };
+  g.querySelector('.g-prev').onclick = () => go(i - 1); g.querySelector('.g-next').onclick = () => go(i + 1);
+  th.forEach((b, k) => b.onclick = () => go(k));
+})();
+</script>
 {% endblock %}

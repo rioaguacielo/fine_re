@@ -14,6 +14,12 @@ media:
     rename: safe
     categories: [image]
 
+  - name: downloads
+    label: 자료실 파일
+    input: uploads/downloads
+    output: /uploads/downloads
+    rename: safe
+
 content:
   - name: products
     label: 제품
@@ -38,18 +44,28 @@ content:
         type: select
         required: true
         options:
-          values: [안내판, 식물라벨, 상패·주문제작]
+          values: [스마트라벨, 안내판, 식물표찰, 실내조경]
       - name: sub
         label: 세부 분류
         type: select
         required: true
         options:
-          values: [종합안내판, 주제원안내판, 방향표지판, 현판, 우드라벨, 알루미늄라벨, 아크릴라벨, 부속품, 상패, 주문제작, 기타]
+          values: [스마트 E라벨, 종합안내판, 주제원안내판, 방향표지판, 현판, 우드표찰, 알루미늄표찰, 아크릴표찰, 부속품, 실내 정원, 기타]
       - name: image
         label: 대표 사진
         type: image
         options:
           media: products
+      - name: images
+        label: 추가 사진(여러 장)
+        type: image
+        list: true
+        options:
+          media: products
+      - name: place
+        label: 설치장소
+        type: string
+        description: "예) 국립수목원, 수원시 ○○공원"
       - name: size
         label: 크기
         type: string
@@ -74,7 +90,7 @@ content:
           media: products
 
   - name: cases
-    label: 납품사례
+    label: 포트폴리오(납품사례)
     type: collection
     path: content/cases
     format: yaml-frontmatter
@@ -91,6 +107,15 @@ content:
         label: 납품처
         type: string
         required: true
+      - name: category
+        label: 분류
+        type: select
+        options:
+          values: [스마트라벨, 안내판, 식물표찰, 실내조경]
+      - name: place
+        label: 위치
+        type: string
+        description: "예) 경기도 수원시"
       - name: client_type
         label: 구분
         type: select
@@ -108,9 +133,43 @@ content:
         type: image
         options:
           media: cases
+      - name: images
+        label: 추가 사진(여러 장)
+        type: image
+        list: true
+        options:
+          media: cases
       - name: body
         label: 내용
         type: rich-text
         options:
           format: html
           media: cases
+
+  - name: downloads
+    label: 자료실
+    type: collection
+    path: content/downloads
+    format: yaml-frontmatter
+    filename: "{year}{month}{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [title, kind, date]
+      primary: title
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: kind
+        label: 종류
+        type: select
+        options:
+          values: [양식, 카탈로그, 도면, 자료]
+      - name: date
+        label: 등록일
+        type: date
+      - name: file
+        label: 파일
+        type: file
+        options:
+          media: downloads

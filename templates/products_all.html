@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}제품 | {% endblock %}
+{% block main %}
+<section class="sub-hero plain"><div class="inner"><p class="eyebrow">PRODUCTS</p><h1>제품</h1><p>분류를 골라 보세요.</p></div></section>
+<section class="section"><div class="inner grid4">
+{% for c in categories %}<a class="p-card" href="{{ c.url }}"><span class="p-img">{% if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy" />{% else %}<em>사진 준비 중</em>{% endif %}</span><span class="p-cap"><b>{{ c.name }}</b><small>{{ c.summary }}</small></span></a>{% endfor %}
+</div></section>
+{% endblock %}

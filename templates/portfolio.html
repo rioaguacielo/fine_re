@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}포트폴리오 | {% endblock %}
+{% block main %}
+<section class="sub-hero"{% if hero %} style="--bg:url('{{ hero[0].image }}')"{% endif %}>
+  <div class="inner"><p class="eyebrow">PORTFOLIO</p><h1>포트폴리오</h1><p>공원·수목원·식물원·공공기관에 설치한 파인가든의 작업입니다.</p></div>
+</section>
+<section class="section">
+  <div class="inner">
+    <div class="chips-head"><span class="eyebrow">EXPLORE BY CATEGORY</span>
+      <div class="chips" id="chips" role="group" aria-label="분류">
+        <button type="button" data-cat="" class="on">전체</button>
+        {% for c in categories %}<button type="button" data-cat="{{ c.name }}">{{ c.name }}</button>{% endfor %}
+      </div>
+    </div>
+    {% if portfolio_is_fallback %}<p class="soft-note">납품 현장 사진을 정리하는 동안 제품 사진으로 먼저 보여 드립니다.</p>{% endif %}
+    <div class="pf-grid" id="pf">
+      {% for c in portfolio %}
+      <a class="pf-card" href="{{ c.url }}" data-cat="{{ c.category }}">
+        <span class="pf-img"><img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy" /></span>
+        <span class="pf-body"><small>{{ c.en }}</small><b>{{ c.title }}</b><span>{{ c.place }}</span><i>자세히 보기</i></span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="empty" id="pf-empty" hidden>이 분류의 사례는 준비 중입니다. 문의해 주시면 비슷한 작업을 안내해 드립니다.</p>
+    <nav class="pager" id="pager" aria-label="페이지"></nav>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const PER = 16, cards = [...document.querySelectorAll('#pf .pf-card')], chips = [...document.querySelectorAll('#chips button')];
+  const pager = document.getElementById('pager'), empty = document.getElementById('pf-empty');
+  let cat = '', page = 1;
+  const read = () => { const m = location.hash.match(/cat=([^&]+)/); cat = m ? decodeURIComponent(m[1]) : ''; page = 1; };
+  function render() {
+    const hit = cards.filter(c => !cat || c.dataset.cat === cat), pages = Math.max(1, Math.ceil(hit.length / PER)); page = Math.min(page, pages);
+    cards.forEach(c => c.hidden = true); hit.slice((page - 1) * PER, page * PER).forEach(c => c.hidden = false);
+    empty.hidden = hit.length > 0; chips.forEach(b => b.classList.toggle('on', b.dataset.cat === cat));
+    pager.innerHTML = '';
+    if (pages > 1) for (let i = 1; i <= pages; i++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = i; if (i === page) b.className = 'on'; b.onclick = () => { page = i; render(); window.scrollTo({ top: document.getElementById('chips').offsetTop - 90, behavior: 'smooth' }); }; pager.appendChild(b); }
+  }
+  chips.forEach(b => b.onclick = () => { history.replaceState(null, '', b.dataset.cat ? '#cat=' + encodeURIComponent(b.dataset.cat) : location.pathname); read(); render(); });
+  window.addEventListener('hashchange', () => { read(); render(); }); read(); render();
+})();
+</script>
+{% endblock %}

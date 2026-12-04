@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}자료실 | {% endblock %}
+{% block main %}
+<section class="sub-hero plain"><div class="inner"><p class="eyebrow">DOWNLOAD</p><h1>자료실</h1><p>견적 요청서 양식, 카탈로그, 표준 도면을 내려받으실 수 있습니다.</p></div></section>
+<section class="section">
+  <div class="inner narrow">
+    <div class="board-top"><p>TOTAL <b>{{ downloads|length }}</b></p>
+      <label class="board-search"><input type="search" id="dq" placeholder="검색어를 입력해 주세요" aria-label="자료 검색" /><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></label>
+    </div>
+    <ul class="board" id="board">
+      {% for d in downloads %}
+      <li data-q="{{ (d.title ~ ' ' ~ d.kind)|lower }}">
+        <span class="b-kind">{{ d.kind }}</span>
+        <span class="b-title">{% if d.file %}<a href="{{ d.file }}" download>{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</span>
+        <span class="b-file">{% if d.file %}<a class="btn btn-line btn-s" href="{{ d.file }}" download>{{ d.ext or '파일' }} 받기</a>{% else %}<em>준비 중</em>{% endif %}</span>
+        <span class="b-date">{{ d.date.strftime('%Y-%m-%d') }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="soft-note">자료가 준비되는 대로 올립니다. 먼저 필요하시면 <a href="{{ base }}/contact.html">견적문의</a>에 남겨 주세요. 메일로 보내 드립니다.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('dq').addEventListener('input', e => { const t = e.target.value.trim().toLowerCase(); document.querySelectorAll('#board li').forEach(li => li.hidden = t && !li.dataset.q.includes(t)); });
+</script>
+{% endblock %}

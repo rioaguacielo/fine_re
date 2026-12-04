@@ -18,7 +18,7 @@ company:
 
 # 첫 화면 사진 모자이크에 쓸 제품 (content/products 의 파일 이름, 5개)
 # 첫 번째가 가장 크게 나옵니다. 사진을 누르면 그 제품 페이지로 이동합니다.
-hero_products: [is-5, ts-3, fg-os-5, fg-wl-16, fg-ala-5]
+hero_products: [ts-42, fg-ala-5, ts-5, ts-39, ts-40]
 
 # 문의 양식 접수 주소 (구글 Apps Script '홈페이지 문의 접수' → 구글 시트 저장 + 메일 알림)
 # 화인회·OmniCanvas 사이트와 같은 주소를 쓰고, form_site 값으로 어느 사이트 문의인지 구분합니다.
@@ -26,21 +26,63 @@ form_action: https://script.google.com/macros/s/AKfycbzSGkYzuGvQp_G6xVHZZHuydild
 form_site: 파인가든
 
 nav:
-  - { key: about, label: 회사소개, url: /about.html }
-  - { key: products, label: 제품, url: /products/ }
-  - { key: cases, label: 납품사례, url: /cases/ }
-  - { key: process, label: 제작안내, url: /process.html }
-  - { key: faq, label: FAQ, url: /faq.html }
+  - key: about
+    label: 회사소개
+    url: /about.html
+    children:
+      - { label: 인사말 · 약속, url: /about.html }
+      - { label: 제작안내, url: /process.html }
+      - { label: 오시는 길, url: /about.html#map }
+  - key: signs
+    label: 안내판
+    url: /products/signs/
+    category: 안내판
+  - key: labels
+    label: 식물표찰
+    url: /products/labels/
+    category: 식물표찰
+    extra: [스마트라벨, 실내조경]
+  - key: portfolio
+    label: 포트폴리오
+    url: /portfolio/
+    portfolio: true
+  - key: contact
+    label: 견적문의
+    url: /contact.html
+    cta: true
+    children:
+      - { label: 견적문의, url: /contact.html }
+      - { label: 자료실, url: /downloads/ }
+      - { label: 자주 묻는 질문, url: /faq.html }
 
-# 제품 분류. 순서대로 탭이 만들어집니다.
+# 슬로건 (첫 화면)
+slogan: 식물과 공간을 잇는 안내판·식물표찰 전문
+slogan_sub: 기획부터 자체 제작·시공까지, 정원과 공원의 기준을 만듭니다.
+
+# 제품 분류. slug 는 주소(/products/slug/)에 쓰입니다.
 # (Pages CMS 글쓰기 화면의 선택지는 .pages.yml 에도 같이 적어 두어야 합니다.)
 categories:
+  - name: 스마트라벨
+    slug: smart
+    en: SMART LABEL
+    card: 안내판에 대한 생각, 다시 시작하다.
+    summary: 안내판에 대한 생각, 다시 시작하다.
+    subs: [스마트 E라벨]
   - name: 안내판
+    slug: signs
+    en: SIGNAGE
+    card: 다양한 안내판을 제작합니다.
     summary: 종합안내판 · 주제원안내판 · 방향표지판 · 현판
     subs: [종합안내판, 주제원안내판, 방향표지판, 현판, 기타]
-  - name: 식물라벨
-    summary: 우드라벨 · 알루미늄라벨 · 아크릴라벨
-    subs: [우드라벨, 알루미늄라벨, 아크릴라벨, 부속품, 기타]
-  - name: 상패·주문제작
-    summary: 원목 상패, 기념패, 그 밖의 맞춤 사인
-    subs: [상패, 주문제작]
+  - name: 식물표찰
+    slug: labels
+    en: PLANT LABEL
+    card: 꽃과 나무의 이름을 알려 드립니다.
+    summary: 우드표찰 · 알루미늄표찰 · 아크릴표찰
+    subs: [우드표찰, 알루미늄표찰, 아크릴표찰, 부속품, 기타]
+  - name: 실내조경
+    slug: interior
+    en: INTERIOR GREEN
+    card: 실내 공간을 자연 친화적인 녹지 공간으로 만듭니다.
+    summary: 실내 공간을 자연 친화적인 녹지 공간으로 만듭니다.
+    subs: [실내 정원, 기타]

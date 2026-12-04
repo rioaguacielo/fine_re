@@ -1,7 +1,7 @@
 ---
 title: "FG-WL-15"
-category: 식물라벨
-sub: 우드라벨
+category: 식물표찰
+sub: 우드표찰
 size: ""
 material: ""
 image: "/uploads/products/fg-wl-15.jpg"

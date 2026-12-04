@@ -54,8 +54,17 @@
 {% block scripts %}
 <script>
 (() => {
-  const imgs = document.querySelectorAll('.hero-bg img'); if (imgs.length < 2) return;
-  let i = 0; setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 5500);
+  const imgs = [...document.querySelectorAll('.hero-bg img')]; if (imgs.length < 2) return;
+  let i = 0;
+  const ready = img => img.complete && img.naturalWidth ? Promise.resolve() : (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+  setInterval(async () => {
+    const cur = imgs[i], n = (i + 1) % imgs.length, next = imgs[n];
+    await ready(next);                       // 다음 사진이 다 불러와진 뒤에 바꾸기
+    imgs.forEach(x => x.classList.remove('prev'));
+    cur.classList.remove('on'); cur.classList.add('prev');   // 이전 사진은 아래에 그대로 두고
+    next.classList.add('on');                // 새 사진만 위에서 서서히 나타나게
+    i = n;
+  }, 5500);
 })();
 </script>
 {% endblock %}

@@ -92,8 +92,11 @@ p { margin: 0; }
 .hero { background: radial-gradient(120% 140% at 0% 0%, #2B5240 0%, #1B3A2C 55%, #16301F 100%); }
 .hero-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; }
 .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-bg img { opacity: 0; transition: opacity 1.4s ease, transform 7s ease; transform: scale(1.06); }
-.hero-bg img.on { opacity: 1; transform: scale(1); }
+.hero-bg { overflow: hidden; background: #1B3A2C; }
+.hero-bg img { opacity: 0; z-index: 0; transition: opacity 1.2s ease; }
+.hero-bg img.prev { opacity: 1; z-index: 1; transition: none; }
+.hero-bg img.on { opacity: 1; z-index: 2; }
+.hero-bg::after { z-index: 3; }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1B3A2C 0%, rgba(27,58,44,.55) 22%, rgba(27,58,44,0) 48%), linear-gradient(0deg, rgba(0,0,0,.18), rgba(0,0,0,0) 40%); }
 .hero-text { position: relative; z-index: 2; padding: 40px 0; }
 .hero .eyebrow { color: #D9B48C; }

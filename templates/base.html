@@ -10,6 +10,10 @@
   <meta property="og:type" content="website" />
   {% if site.draft %}<meta name="robots" content="noindex" />{% endif %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" />
+  <link rel="icon" href="{{ base }}/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="{{ base }}/images/apple-touch-icon.png" />
   <link rel="stylesheet" href="{{ base }}/css/style.css?v={{ build_id }}" />
 </head>
 <body class="{% block bodyclass %}{% endblock %}">
@@ -18,7 +22,8 @@
   <header class="site-header">
     <div class="inner">
       <a href="{{ base }}/" class="logo" aria-label="{{ site.title }} 홈">
-        <img src="{{ base }}/images/logo.png" alt="파인가든 finegarden" width="367" height="173" />
+        <svg class="logo-mark" viewBox="0 0 58 96" aria-hidden="true"><path d="M29 22 C29 14 24 8 15 7 C15 16 21 21 29 22 Z" fill="#E37E33"/><path d="M29 22 C29 12 35 5 45 4 C45 14 38 21 29 22 Z" fill="#F29A52"/><path d="M29 22 V28" stroke="#E37E33" stroke-width="2.4" stroke-linecap="round"/><path class="tag" d="M6 30 Q6 26 10 26 H48 Q52 26 52 30 V66 L29 94 L6 66 Z"/><text class="tag-t" x="29" y="60" text-anchor="middle" font-weight="700" font-size="27" letter-spacing="-1">fg</text></svg>
+        <span class="logo-word"><b>FINE<span>GARDEN</span></b><small>파인가든</small></span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="gnb"><span></span><span></span><span></span><b class="sr">메뉴</b></button>
       <nav class="gnb" id="gnb" aria-label="주 메뉴">
@@ -56,7 +61,7 @@
   {% block footer %}
   <footer class="site-footer">
     <div class="inner">
-      <img class="f-logo" src="{{ base }}/images/logo.png" alt="" width="110" height="52" />
+      <a href="{{ base }}/" class="logo f-logo" aria-label="{{ site.title }} 홈"><svg class="logo-mark" viewBox="0 0 58 96" aria-hidden="true"><path d="M29 22 C29 14 24 8 15 7 C15 16 21 21 29 22 Z" fill="#E37E33"/><path d="M29 22 C29 12 35 5 45 4 C45 14 38 21 29 22 Z" fill="#F29A52"/><path d="M29 22 V28" stroke="#E37E33" stroke-width="2.4" stroke-linecap="round"/><path class="tag" d="M6 30 Q6 26 10 26 H48 Q52 26 52 30 V66 L29 94 L6 66 Z"/><text class="tag-t" x="29" y="60" text-anchor="middle" font-weight="700" font-size="27" letter-spacing="-1">fg</text></svg><span class="logo-word"><b>FINE<span>GARDEN</span></b><small>파인가든</small></span></a>
       <div class="f-info">
         <p><strong>{{ site.title }}</strong> 대표 {{ site.company.ceo }} · 사업자등록번호 {{ site.company.bizno }}</p>
         <p>{{ site.company.address }} · 전화 {{ site.company.tel }} · 팩스 {{ site.company.fax }} · {{ site.company.email }}</p>

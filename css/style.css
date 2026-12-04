@@ -50,7 +50,14 @@ p { margin: 0; }
 /* ---------- 머리 ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(251,250,247,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-header > .inner { height: var(--head); display: flex; align-items: center; justify-content: space-between; }
-.logo img { height: 52px; width: auto; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark { width: 27px; height: 44px; flex: none; font-family: "DM Sans", sans-serif; }
+.logo-mark .tag { fill: #2F5D46; } .logo-mark .tag-t { fill: #fff; }
+.logo-word { display: flex; flex-direction: column; line-height: 1; }
+.logo-word b { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .02em; color: #1F4232; }
+.logo-word b span { font-weight: 400; }
+.logo-word small { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .3em; color: #E37E33; }
+.logo-word small::after { content: ""; flex: 1; height: 1.5px; background: #F2B88A; }
 .gnb > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
 .gnb-item { position: relative; }
 .gnb-link { display: flex; align-items: center; height: var(--head); padding: 0 20px; font-size: 16.5px; font-weight: 600; color: var(--ink); position: relative; }
@@ -74,7 +81,8 @@ p { margin: 0; }
 /* ---------- 바닥 ---------- */
 .site-footer { background: #1B211E; color: #A7AEA9; font-size: 13.5px; line-height: 1.75; }
 .site-footer .inner { display: flex; align-items: center; gap: 28px; padding: 28px 0; }
-.f-logo { width: 96px; height: auto; background: #fff; border-radius: 10px; padding: 6px 8px; }
+.f-logo .logo-mark .tag { fill: #F4EFE6; } .f-logo .logo-mark .tag-t { fill: #1F4232; }
+.f-logo .logo-word b { color: #fff; }
 .f-info { flex: 1; } .f-info strong { color: #fff; margin-right: 6px; }
 .f-info .copy { color: #737B76; }
 .f-links { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; } .f-links a:hover { color: #fff; }
@@ -325,7 +333,7 @@ p { margin: 0; }
 }
 @media (max-width: 960px) {
   :root { --head: 64px; }
-  .logo img { height: 42px; }
+  .logo-mark { width: 23px; height: 38px; } .logo-word b { font-size: 19px; } .logo-word small { font-size: 9.5px; margin-top: 5px; }
   .menu-toggle { display: block; }
   body.nav-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   body.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }

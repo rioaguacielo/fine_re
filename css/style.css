@@ -394,3 +394,6 @@ p { margin: 0; }
 .map-btns { display: grid; gap: 8px; }
 .btn-kakao { background: #FEE500; color: #191919; } .btn-kakao:hover { background: #F5DC00; }
 @media (max-width: 960px) { .map-wrap { grid-template-columns: 1fr; } .map-frame, .map-frame iframe { min-height: 300px; } }
+/* 첫 화면: 버튼과 아래 카드 사이 간격 */
+@media (max-width: 1100px) { .hero-text { padding-bottom: 88px; } }
+@media (max-width: 640px) { .home-cards { margin-top: -28px; } .hero-text { padding-bottom: 64px; } }

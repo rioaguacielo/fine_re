@@ -25,9 +25,9 @@ company:
 quote_form:
   provider: google
   google:
-    url: ""            # 예) https://docs.google.com/forms/d/e/XXXX/viewform
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeelzsMiv44DVfay7tSE0edFCw-Mx5zwH5sPHEnTcve_me-gQ/viewform"  # 예) https://docs.google.com/forms/d/e/XXXX/viewform
     embed: true        # true 면 견적문의 페이지 안에 폼을 바로 보여 줌
-    product_entry: ""  # (선택) 제품명 칸 자동 입력용. 예) entry.123456789
+    product_entry: "entry.1630985367"  # 제품명 칸 자동 입력용
   github:
     repo: rioaguacielo/fine_re
     template: quote.yml

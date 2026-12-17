@@ -18,8 +18,10 @@ company:
   # 카카오맵 장소 번호 (place.map.kakao.com/12097968)
   kakao_place: 12097968
 
-# 첫 화면 사진 모자이크에 쓸 제품 (content/products 의 파일 이름, 5개)
-# 첫 번째가 가장 크게 나옵니다. 사진을 누르면 그 제품 페이지로 이동합니다.
+# 첫 화면 배경 사진. 업체에서 받은 사진을 images/ 에 올리고 파일 이름을 적습니다.
+# 비워 두면 사진 없이 로고 색 배경으로 나옵니다. (예: hero_image: /images/hero.jpg)
+hero_image: ""
+# 하위 페이지 머리 등에 쓰는 대표 제품 (content/products 의 파일 이름)
 hero_products: [ts-42, fg-ala-5, ts-5, ts-39, ts-40]
 
 # 문의 양식 접수 주소 (구글 Apps Script '홈페이지 문의 접수' → 구글 시트 저장 + 메일 알림)
@@ -35,6 +37,9 @@ nav:
       - { label: 인사말 · 약속, url: /about.html }
       - { label: 제작안내, url: /process.html }
       - { label: 오시는 길, url: /about.html#map }
+  - key: smart
+    label: 스마트라벨
+    url: /products/smart/
   - key: signs
     label: 안내판
     url: /products/signs/
@@ -43,7 +48,7 @@ nav:
     label: 식물표찰
     url: /products/labels/
     category: 식물표찰
-    extra: [스마트라벨, 실내조경]
+    extra_first: [스마트라벨]
   - key: portfolio
     label: 포트폴리오
     url: /portfolio/
@@ -80,11 +85,5 @@ categories:
     slug: labels
     en: PLANT LABEL
     card: 꽃과 나무의 이름을 알려 드립니다.
-    summary: 우드표찰 · 알루미늄표찰 · 아크릴표찰
-    subs: [우드표찰, 알루미늄표찰, 아크릴표찰, 부속품, 기타]
-  - name: 실내조경
-    slug: interior
-    en: INTERIOR GREEN
-    card: 실내 공간을 자연 친화적인 녹지 공간으로 만듭니다.
-    summary: 실내 공간을 자연 친화적인 녹지 공간으로 만듭니다.
-    subs: [실내 정원, 기타]
+    summary: 알루미늄표찰 · 아크릴표찰 · 우드표찰
+    subs: [알루미늄표찰, 아크릴표찰, 우드표찰, 부속품, 기타]

@@ -4,7 +4,7 @@
 {% block main %}
 <section class="section detail">
   <div class="inner">
-    <nav class="crumbs" aria-label="현재 위치"><a href="{{ base }}/">홈</a><span aria-hidden="true">/</span><a href="{{ cat.url }}">{{ cat.name }}</a><span aria-hidden="true">/</span><a href="{{ cat.url }}#sub={{ product.sub|urlencode }}">{{ product.sub }}</a></nav>
+    <div class="crumbs"><a href="{{ base }}/">홈</a><span>›</span><a href="{{ cat.url }}">{{ cat.name }}</a><span>›</span><a href="{{ cat.url }}#sub={{ product.sub|urlencode }}">{{ product.sub }}</a></div>
     <div class="detail-grid">
       <div class="gallery" id="gallery">
         <div class="g-main">
@@ -12,21 +12,19 @@
           {% else %}<em class="g-empty">사진 준비 중</em>{% endif %}
           {% if gallery|length > 1 %}<button class="g-prev" aria-label="이전 사진">‹</button><button class="g-next" aria-label="다음 사진">›</button>{% endif %}
         </div>
-        {% if gallery|length > 1 %}<div class="g-thumbs">{% for g in gallery %}<button class="{% if loop.first %}on{% endif %}" aria-label="사진 {{ loop.index }}"><img src="{{ g }}" alt="" loading="lazy" /></button>{% endfor %}</div>{% endif %}
+        {% if gallery %}<div class="g-thumbs">{% for g in gallery %}<button class="{% if loop.first %}on{% endif %}" aria-label="사진 {{ loop.index }}"><img src="{{ g }}" alt="" loading="lazy" /></button>{% endfor %}</div>{% endif %}
       </div>
       <div class="info">
-        <p class="kind">{{ product.category }} / {{ product.sub }}</p>
-        <h1 class="code">{{ product.title }}</h1>
-        <div class="spec-plate">
-          <dl>
-            <dt>크기</dt><dd>{{ product.size or '현장에 맞춰 제작' }}</dd>
-            {% if product.material %}<dt>소재</dt><dd>{{ product.material }}</dd>{% endif %}
-            {% if product.place %}<dt>설치장소</dt><dd>{{ product.place }}</dd>{% endif %}
-            <dt>분류</dt><dd>{{ product.sub }}</dd>
-          </dl>
-        </div>
+        <p class="eyebrow">{{ cat.en }} · {{ product.sub }}</p>
+        <h1>{{ product.title }}</h1>
+        <dl class="spec">
+          <dt>분류</dt><dd>{{ product.category }} › {{ product.sub }}</dd>
+          {% if product.place %}<dt>설치장소</dt><dd>{{ product.place }}</dd>{% endif %}
+          <dt>사이즈</dt><dd>{{ product.size or '현장에 맞춰 제작' }}</dd>
+          {% if product.material %}<dt>소재</dt><dd>{{ product.material }}</dd>{% endif %}
+        </dl>
         {% if product.html %}<div class="prose">{{ product.html|safe }}</div>{% endif %}
-        <p class="note">크기는 가로 × 세로 × 높이(mm) 기준입니다. 같은 디자인으로 문구·크기·색상을 바꿔 만들 수 있습니다.</p>
+        <p class="note">같은 디자인으로 문구·크기·색상을 바꿔 제작할 수 있습니다.</p>
         <div class="info-btns">
           <a class="btn btn-primary" href="{{ base }}/contact.html?product={{ product.title|urlencode }}&cat={{ product.category|urlencode }}">이 제품 견적문의</a>
           <a class="btn btn-line" href="{{ cat.url }}#sub={{ product.sub|urlencode }}">목록으로</a>
@@ -37,9 +35,9 @@
     {% if related %}
     <div class="related">
       <h2>같은 분류의 다른 제품</h2>
-      <div class="grid4">
+      <div class="grid-related">
         {% for p in related %}
-        <a class="p-card" href="{{ p.url }}"><span class="p-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy" />{% else %}<em>사진 준비 중</em>{% endif %}</span><span class="tag"><b>{{ p.title }}</b>{% if p.size %}<small>{{ p.size }}</small>{% endif %}</span></a>
+        <a class="p-card" href="{{ p.url }}"><span class="p-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy" />{% else %}<em>사진 준비 중</em>{% endif %}</span><span class="p-cap"><b>{{ p.title }}</b><small>{{ p.sub }}</small></span></a>
         {% endfor %}
       </div>
     </div>

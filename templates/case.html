@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ case.title }} | 포트폴리오 | {% endblock %}
 {% block main %}
-{% with head_title=case.title, lead=([case.place, case.year|string if case.year else "", case.products]|select|join(" / ")), crumbs=[("포트폴리오", base ~ "/portfolio/"), (case.category or "사례", none)], bg=case.image %}{% include "_head.html" %}{% endwith %}
+<section class="case-hero"{% if case.image %} style="--bg:url('{{ case.image }}')"{% endif %}>
+  <div class="inner"><p class="eyebrow">{{ cat_by_name.get(case.category, {}).get('en', 'PROJECT') }}</p><h1>{{ case.title }}</h1>{% if case.place %}<p>{{ case.place }}{% if case.year %} · {{ case.year }}{% endif %}</p>{% endif %}</div>
+</section>
 <section class="section">
   <div class="inner">
     <div class="chips" role="group" aria-label="분류">

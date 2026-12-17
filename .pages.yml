@@ -44,13 +44,13 @@ content:
         type: select
         required: true
         options:
-          values: [스마트라벨, 안내판, 식물표찰, 실내조경]
+          values: [스마트라벨, 안내판, 식물표찰]
       - name: sub
         label: 세부 분류
         type: select
         required: true
         options:
-          values: [스마트 E라벨, 종합안내판, 주제원안내판, 방향표지판, 현판, 우드표찰, 알루미늄표찰, 아크릴표찰, 부속품, 실내 정원, 기타]
+          values: [스마트 E라벨, 종합안내판, 주제원안내판, 방향표지판, 현판, 알루미늄표찰, 아크릴표찰, 우드표찰, 부속품, 기타]
       - name: image
         label: 대표 사진
         type: image
@@ -111,7 +111,7 @@ content:
         label: 분류
         type: select
         options:
-          values: [스마트라벨, 안내판, 식물표찰, 실내조경]
+          values: [스마트라벨, 안내판, 식물표찰]
       - name: place
         label: 위치
         type: string

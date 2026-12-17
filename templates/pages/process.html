@@ -1,45 +1,23 @@
 {% extends "base.html" %}
 {% block title %}제작안내 | {% endblock %}
 {% block main %}
-{% with head_title="제작안내", lead="파인가든은 다음 단계를 거쳐 제품을 전해 드립니다. 자세한 사항은 연락 주시면 하나하나 설명해 드립니다.", crumbs=[("회사소개", base ~ "/about.html"), ("제작안내", none)], bg=none %}{% include "_head.html" %}{% endwith %}
+<section class="sub-hero plain"><div class="inner"><p class="eyebrow">PROCESS</p><h1>제작안내</h1><p>파인가든은 다음 단계를 거쳐 제품을 전해 드립니다. 자세한 사항은 연락 주시면 개별적으로 안내해 드립니다.</p></div></section>
 
 <section class="section">
   <div class="inner">
-    <div class="sec-head"><div><h2 class="sec-title">주문 · 제작 과정</h2></div></div>
+    <span class="eyebrow">PROCESS</span>
+    <h2 class="sec-title" style="margin-bottom:40px">주문 · 제작 과정</h2>
     {% include "_steps.html" %}
   </div>
 </section>
 
-{% set ws = products|selectattr("sub", "equalto", "주제원안내판")|selectattr("image")|list %}
-{% set lb = products|selectattr("sub", "equalto", "우드표찰")|selectattr("image")|list %}
-<section class="section">
-  <div class="inner">
-    <div class="sec-head"><div><h2 class="sec-title">나뭇결을 살리는 제작 방식</h2><p class="sec-lead">우드사인과 우드라벨은 원목을 제재해 옮기고 건조하는 데서 시작합니다. 대부분 손으로 하는 작업이라 시간과 정성이 많이 듭니다.</p></div></div>
-    <div class="craft-grid">
-      <div class="craft">
-        {% if ws %}<div class="photo"><img src="{{ ws[0].image }}" alt="샌드블라스팅으로 만든 원목 주제원안내판" loading="lazy" /></div>{% endif %}
-        <h3>샌드블라스팅</h3>
-        <p>원목 표면에 고압을 견디는 필름을 붙이고, 음각·양각으로 처리할 부분의 필름만 떼어 냅니다. 그다음 모래를 고압으로 쏘아 나뭇결과 나이테를 살려 파냅니다. 용도에 따라 방수·방충 처리해 실내외 모두 쓸 수 있고, 주변 환경의 품격을 높여 주는 제작 방식입니다.</p>
-      </div>
-      <div class="craft">
-        {% if lb %}<div class="photo"><img src="{{ lb[0].image }}" alt="세필로 도색한 우드 식물표찰" loading="lazy" /></div>{% endif %}
-        <h3>세필 도색</h3>
-        <p>컴퓨터로 디자인한 뒤 재단과 샌딩을 거쳐, 글자와 그림을 가는 붓으로 일일이 칠하고 방수·방풍 처리합니다. 파인가든은 세필 도색으로 마감 품질을 높였습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section band">
-  <div class="inner contact-band">
+<section class="section paper">
+  <div class="inner custom-order">
     <div>
       <h2 class="sec-title">목록에 없는 제품도 만듭니다</h2>
-      <p class="sec-lead">상패, 기념패, 특수한 크기의 현판처럼 정해진 제품이 없는 주문도 상담해 드립니다.</p>
-      <div class="btns"><a class="btn btn-primary" href="{{ base }}/contact.html">주문제작 문의하기</a></div>
+      <p class="sec-lead">상패, 기념패, 특별한 크기의 현판처럼 정해진 제품이 없는 주문도 상담해 드립니다.</p>
     </div>
-    <div>
-      <dl><dt>전화</dt><dd>{{ site.company.tel }}</dd><dt>팩스</dt><dd>{{ site.company.fax }}</dd><dt>이메일</dt><dd>{{ site.company.email }}</dd></dl>
-    </div>
+    <a class="btn btn-primary" href="{{ base }}/contact.html">주문제작 문의하기</a>
   </div>
 </section>
 {% endblock %}

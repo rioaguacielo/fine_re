@@ -1,8 +1,0 @@
-{# 하위 페이지 머리: title, lead, crumbs(list of (label,url)), bg(optional) #}
-<section class="page-head{% if bg %} photo{% endif %}"{% if bg %} style="--bg:url('{{ bg }}')"{% endif %}>
-  <div class="inner">
-    <nav class="crumbs" aria-label="현재 위치"><a href="{{ base }}/">홈</a>{% for c in crumbs or [] %}<span aria-hidden="true">/</span>{% if c[1] %}<a href="{{ c[1] }}">{{ c[0] }}</a>{% else %}<span>{{ c[0] }}</span>{% endif %}{% endfor %}</nav>
-    <h1>{{ head_title }}</h1>
-    {% if lead %}<p>{{ lead }}</p>{% endif %}
-  </div>
-</section>

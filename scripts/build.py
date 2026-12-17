@@ -200,7 +200,7 @@ def main():
                 portfolio.append({"title": p["title"], "category": p["category"], "place": p["place"] or (p["sub"] if p["sub"] != p["title"] else p["category"]),
                                   "image": p["image"], "url": p["url"], "en": cat_by_name.get(p["category"], {}).get("en", "")})
     downloads = load_downloads(base)
-    common = {"site": site, "hero": hero, "has_logo": (ROOT / "images" / "logo.png").exists(), "base": base, "build_id": build_id, "categories": categories,
+    common = {"site": site, "hero": hero, "hero_image": url_of(site.get("hero_image"), base), "has_logo": (ROOT / "images" / "logo.png").exists(), "base": base, "build_id": build_id, "categories": categories,
               "products": products, "cases": cases, "year": dt.datetime.now(KST).year,
               "cat_by_name": cat_by_name, "portfolio": portfolio, "portfolio_is_fallback": portfolio_is_fallback,
               "downloads": downloads}
@@ -230,12 +230,16 @@ def main():
     for c in categories:
         items = [p for p in products if p["category"] == c["name"]]
         key = next((n["key"] for n in site["nav"] if n.get("category") == c["name"]), "labels")
+        # 분류 전용 소개 페이지(templates/category_<slug>.html)가 있으면 그것을 씁니다.
+        tpl = f"category_{c['slug']}.html" if (ROOT / "templates" / f"category_{c['slug']}.html").exists() else "products.html"
+        key = next((n["key"] for n in site["nav"] if n.get("url") == f"/products/{c['slug']}/"), key)
         write(f"products/{c['slug']}/index.html",
-              env.get_template("products.html").render(nav=key, cat=c, items=items, **common))
+              env.get_template(tpl).render(nav=key, cat=c, items=items, **common))
     for p in products:
         c = cat_by_name.get(p["category"], categories[0])
         key = next((n["key"] for n in site["nav"] if n.get("category") == c["name"]), "labels")
-        same = [q for q in products if q["sub"] == p["sub"] and q["category"] == p["category"] and q["slug"] != p["slug"]][:4]
+        key = next((n["key"] for n in site["nav"] if n.get("url") == f"/products/{c['slug']}/"), key)
+        same = [q for q in products if q["sub"] == p["sub"] and q["category"] == p["category"] and q["slug"] != p["slug"]][:6]
         gallery = [x for x in [p["image"]] + p["images"] if x]
         write(f"products/{p['slug']}/index.html",
               env.get_template("product.html").render(nav=key, product=p, cat=c, gallery=gallery, related=same, **common))

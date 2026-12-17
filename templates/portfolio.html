@@ -1,23 +1,22 @@
 {% extends "base.html" %}
 {% block title %}포트폴리오 | {% endblock %}
 {% block main %}
-<section class="sub-hero"{% if hero %} style="--bg:url('{{ hero[0].image }}')"{% endif %}>
-  <div class="inner"><p class="eyebrow">PORTFOLIO</p><h1>포트폴리오</h1><p>공원·수목원·식물원·공공기관에 설치한 파인가든의 작업입니다.</p></div>
-</section>
+{% with head_title="포트폴리오", lead="공원과 수목원, 식물원, 공공기관에 설치한 파인가든의 작업입니다.", crumbs=[("포트폴리오", none)], bg=(hero[0].image if hero else none) %}{% include "_head.html" %}{% endwith %}
 <section class="section">
   <div class="inner">
-    <div class="chips-head"><span class="eyebrow">EXPLORE BY CATEGORY</span>
+    <div>
       <div class="chips" id="chips" role="group" aria-label="분류">
         <button type="button" data-cat="" class="on">전체</button>
         {% for c in categories %}<button type="button" data-cat="{{ c.name }}">{{ c.name }}</button>{% endfor %}
       </div>
     </div>
     {% if portfolio_is_fallback %}<p class="soft-note">납품 현장 사진을 정리하는 동안 제품 사진으로 먼저 보여 드립니다.</p>{% endif %}
-    <div class="pf-grid" id="pf">
+    <div class="grid4" id="pf">
       {% for c in portfolio %}
-      <a class="pf-card" href="{{ c.url }}" data-cat="{{ c.category }}">
-        <span class="pf-img"><img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy" /></span>
-        <span class="pf-body"><small>{{ c.en }}</small><b>{{ c.title }}</b><span>{{ c.place }}</span><i>자세히 보기</i></span>
+      <a class="p-card pf-card" href="{{ c.url }}" data-cat="{{ c.category }}">
+        <span class="p-img"><img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy" /></span>
+        <span class="tag"><b>{{ c.title }}</b></span>
+        <span class="tag-sub">{{ c.place }}</span>
       </a>
       {% endfor %}
     </div>

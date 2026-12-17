@@ -1,8 +1,8 @@
 ---
-title: "FG-WL-19"
+title: FG-WL-19
 category: 식물표찰
 sub: 우드표찰
-size: ""
-material: ""
-image: "/uploads/products/fg-wl-19.jpg"
+size: 230 × 180 mm
+material: ''
+image: /uploads/products/fg-wl-19.jpg
 ---

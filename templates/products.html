@@ -2,13 +2,7 @@
 {% block title %}{{ cat.name }} | {% endblock %}
 {% block description %}{{ cat.name }} — {{ cat.summary }}{% endblock %}
 {% block main %}
-<section class="sub-hero"{% if cat.cover %} style="--bg:url('{{ cat.cover }}')"{% endif %}>
-  <div class="inner">
-    <p class="eyebrow">{{ cat.en }}</p>
-    <h1>{{ cat.name }}</h1>
-    <p>{{ cat.summary }}</p>
-  </div>
-</section>
+{% with head_title=cat.name, lead=cat.card, crumbs=[("제품", base ~ "/products/"), (cat.name, none)], bg=cat.cover %}{% include "_head.html" %}{% endwith %}
 
 <section class="section">
   <div class="inner list-layout">
@@ -24,32 +18,33 @@
       </ul>
       <div class="side-contact">
         <p>제품 문의</p>
-        <a href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a>
-        <a class="btn btn-primary btn-s" href="{{ base }}/contact.html?cat={{ cat.name|urlencode }}">견적문의</a>
+        <a class="t" href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a>
+        <a class="btn btn-light btn-s" href="{{ base }}/contact.html?cat={{ cat.name|urlencode }}">견적문의</a>
       </div>
     </aside>
 
     <div class="list-main">
-      <div class="crumbs"><a href="{{ base }}/">홈</a><span>›</span><a href="{{ cat.url }}">{{ cat.name }}</a><span id="crumb-sub"></span></div>
       {% if items %}
+      <div class="list-tools">
+        <p class="count"><span id="crumb-sub"></span>제품 <b id="cnt">{{ items|length }}</b>종</p>
+        <form class="search-bar" id="search" role="search">
+          <input type="search" id="q" placeholder="제품 코드로 찾기 (예: TS-12)" aria-label="제품 코드나 이름" />
+          <button type="submit">찾기</button>
+        </form>
+      </div>
       <div class="grid3" id="grid">
         {% for p in items %}
-        <a class="p-card" href="{{ p.url }}" data-sub="{{ p.sub }}" data-q="{{ (p.title ~ ' ' ~ p.sub ~ ' ' ~ p.place)|lower }}">
+        <a class="p-card" href="{{ p.url }}" data-sub="{{ p.sub }}" data-q="{{ (p.title ~ ' ' ~ p.sub ~ ' ' ~ p.place ~ ' ' ~ p.size)|lower }}">
           <span class="p-img">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy" />{% else %}<em>사진 준비 중</em>{% endif %}</span>
-          <span class="p-cap"><b>{{ p.title }}</b><small>{{ p.place or p.sub }}</small></span>
+          <span class="tag"><b>{{ p.title }}</b>{% if p.size %}<small>{{ p.size }}</small>{% endif %}</span>
+          <span class="tag-sub">{{ p.sub }}</span>
         </a>
         {% endfor %}
       </div>
-      <p class="empty" id="noresult" hidden>찾는 제품이 없습니다. 다른 검색어로 찾아보시거나 문의해 주세요.</p>
-      <form class="search-bar" id="search" role="search">
-        <select aria-label="검색 대상"><option>제목</option></select>
-        <input type="search" id="q" placeholder="제품 코드나 이름으로 찾기 (예: FG-NS)" aria-label="검색어" />
-        <button class="btn btn-dark btn-s" type="submit">검색</button>
-      </form>
+      <p class="empty" id="noresult" hidden>찾는 제품이 없습니다. 코드를 다시 확인하시거나 전화로 문의해 주세요.</p>
       <nav class="pager" id="pager" aria-label="페이지"></nav>
       {% else %}
       <div class="coming">
-        <p class="eyebrow">COMING SOON</p>
         <h2>{{ cat.name }} 제품 사진을 정리하고 있습니다</h2>
         <p>{{ cat.card }} 제작 사례와 사양은 문의해 주시면 바로 안내해 드립니다.</p>
         <a class="btn btn-primary" href="{{ base }}/contact.html?cat={{ cat.name|urlencode }}">{{ cat.name }} 문의하기</a>
@@ -63,7 +58,7 @@
 {% if items %}
 <script>
 (() => {
-  const PER = 12;
+  const PER = 18;
   const cards = [...document.querySelectorAll('#grid .p-card')];
   const subs = [...document.querySelectorAll('#subs a')];
   const pager = document.getElementById('pager'), q = document.getElementById('q');
@@ -78,7 +73,7 @@
     hit.slice((page - 1) * PER, page * PER).forEach(c => c.hidden = false);
     noresult.hidden = hit.length > 0;
     subs.forEach(a => a.classList.toggle('on', a.dataset.sub === sub));
-    crumb.innerHTML = sub ? '<span>›</span>' + sub : '';
+    crumb.textContent = sub ? sub + ' ' : ''; document.getElementById('cnt').textContent = hit.length;
     pager.innerHTML = '';
     if (pages > 1) {
       const btn = (label, p, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.disabled = p < 1 || p > pages; b.onclick = () => { page = p; render(); window.scrollTo({ top: document.querySelector('.list-main').offsetTop - 90, behavior: 'smooth' }); }; pager.appendChild(b); };

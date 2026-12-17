@@ -1,53 +1,130 @@
 {% extends "base.html" %}
+{% block title %}목재간판·우드사인·식물표찰 전문기업 | {% endblock %}
 {% block bodyclass %}is-home{% endblock %}
-{% macro placeholder_art(slug) -%}
-{% if slug == 'smart' -%}
-<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#E3EBE4"/><rect x="56" y="58" width="8" height="52" fill="#6B4A31"/><rect x="34" y="20" width="52" height="44" rx="6" fill="#2F5D46"/><rect x="42" y="28" width="20" height="20" rx="2" fill="#fff"/><rect x="45" y="31" width="5" height="5" fill="#2F5D46"/><rect x="54" y="31" width="5" height="5" fill="#2F5D46"/><rect x="45" y="40" width="5" height="5" fill="#2F5D46"/><rect x="53" y="39" width="3" height="3" fill="#2F5D46"/><rect x="66" y="30" width="14" height="3" rx="1.5" fill="#CFE0D2"/><rect x="66" y="37" width="10" height="3" rx="1.5" fill="#CFE0D2"/><rect x="42" y="53" width="38" height="3" rx="1.5" fill="#CFE0D2"/></svg>
-{%- else -%}
-<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#E3EBE4"/><rect x="24" y="78" width="72" height="26" rx="4" fill="#B07A4F"/><path d="M60 80 C40 70 32 48 40 30 C52 42 58 58 60 80 Z" fill="#4F8160"/><path d="M60 80 C80 68 90 48 82 28 C68 40 62 58 60 80 Z" fill="#2F5D46"/><path d="M60 80 C56 60 58 40 64 22 C70 40 66 62 60 80 Z" fill="#6E9F7B"/></svg>
-{%- endif %}
-{%- endmacro %}
 {% block main %}
-<section class="home">
-  <div class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      {% for p in hero[:3] %}<img src="{{ p.image }}" alt="" class="{% if loop.first %}on{% endif %}" />{% endfor %}
-    </div>
-    <div class="inner hero-text">
-      <p class="eyebrow">GARDEN SIGN &amp; PLANT LABEL</p>
-      <h1>{{ site.slogan }}</h1>
-      <p class="lead">{{ site.slogan_sub }}</p>
-      <div class="hero-btns">
-        <a class="btn btn-light" href="{{ base }}/portfolio/">포트폴리오 보기</a>
-        <a class="btn btn-line-light" href="{{ base }}/contact.html">견적문의</a>
+<section class="hero" aria-label="파인가든 소개">
+  <div class="hero-bg" aria-hidden="true">
+    {% for p in hero[:3] %}<img src="{{ p.image }}" alt="" class="{% if loop.first %}on{% endif %}" />{% endfor %}
+  </div>
+  <div class="inner hero-stand">
+    <div class="hero-wrap">
+      <div class="plate">
+        <p class="plate-kind">가든사인 전문기업 파인가든</p>
+        <h1>{{ site.slogan }}</h1>
+        <p class="lead">{{ site.slogan_sub }}</p>
+        <p class="plate-foot"><span class="code">FINE GARDEN</span><span>식물원 · 수목원 · 공원 · 공공기관 · 학교</span></p>
+      </div>
+      <div class="hero-foot">
+        <div class="stake" aria-hidden="true"></div>
+        <div class="hero-btns">
+          <a class="btn btn-light" href="{{ base }}/products/">제품 보기</a>
+          <a class="btn btn-ghost" href="{{ base }}/contact.html">견적문의</a>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="inner home-cards">
-    {% for c in categories %}
-    <a class="cat-card" href="{{ c.url }}">
-      <span class="cat-circle">{% if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy" />{% else %}{{ placeholder_art(c.slug) }}{% endif %}</span>
-      <span class="cat-text">
-        <small>{{ c.en }}</small>
-        <b>{{ c.name }}</b>
-        <i></i>
-        <span>{{ c.card }}</span>
-      </span>
-    </a>
-    {% endfor %}
-  </div>
-
-  <div class="inner home-dl">
-    <span class="dl-label">DOWNLOAD</span>
-    <ul>
-      {% for d in downloads[:3] %}
-      <li>{% if d.file %}<a href="{{ d.file }}" download>{% else %}<a href="{{ base }}/downloads/">{% endif %}
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>{{ d.kind }}</span><em>{{ d.title }}</em></a></li>
+<section class="section">
+  <div class="inner">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">파인가든이 만드는 것</h2>
+        <p class="sec-lead">공원과 정원에 세우는 안내판부터 꽃과 나무 하나하나에 꽂는 표찰까지, 디자인과 제작을 한곳에서 합니다.</p>
+      </div>
+    </div>
+    <div class="cat-rows">
+      {% for c in categories %}
+      <a class="cat-row" href="{{ c.url }}">
+        <span class="thumb">{% if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy" />{% endif %}</span>
+        <span>
+          <h3>{{ c.name }}{% if c.count %}<small>제품 {{ c.count }}종</small>{% endif %}</h3>
+          <p>{{ c.card }}</p>
+          {% if c.subs_used|length > 1 %}<ul class="subs">{% for s in c.subs_used %}<li>{{ s.name }}</li>{% endfor %}</ul>{% endif %}
+        </span>
+        <span class="go">보기</span>
+      </a>
       {% endfor %}
-    </ul>
-    <a class="dl-more" href="{{ base }}/downloads/">자료실 전체 →</a>
+    </div>
+  </div>
+</section>
+
+{% set picks = [] %}{% set seen = [] %}
+{% for p in products if p.image and p.size and p.sub not in seen %}{% set _ = seen.append(p.sub) %}{% set _ = picks.append(p) %}{% endfor %}
+<section class="section">
+  <div class="inner">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">제품 둘러보기</h2>
+        <p class="sec-lead">제품마다 코드가 있습니다. 마음에 드는 제품 코드를 알려 주시면 같은 디자인으로 문구와 크기를 바꿔 만들어 드립니다.</p>
+      </div>
+      <a class="more" href="{{ base }}/portfolio/">전체 제품 사진 보기</a>
+    </div>
+    <div class="grid4">
+      {% for p in picks[:8] %}
+      <a class="p-card" href="{{ p.url }}">
+        <span class="p-img"><img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy" /></span>
+        <span class="tag"><b>{{ p.title }}</b>{% if p.size %}<small>{{ p.size }}</small>{% endif %}</span>
+        <span class="tag-sub">{{ p.sub }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="inner">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">파인가든의 약속</h2>
+        <p class="sec-lead">사인이 필요한 곳이라면 어디든, 주변 환경에 가장 잘 맞는 재질과 디자인으로 만듭니다.</p>
+      </div>
+      <a class="more" style="color:#fff" href="{{ base }}/about.html">회사소개</a>
+    </div>
+    <div class="promise">
+      <div><h3>소비자를 생각하는 가격</h3><p>디자인과 생산을 한곳에서 하는 원스톱 체계로 중간 유통 마진과 제작 공정을 줄여 합리적인 가격을 드립니다.</p></div>
+      <div><h3>제품의 질과 디자인</h3><p>꾸준한 제품 개발과 직원들의 노력으로 다른 곳과 다른 품질과 디자인을 만듭니다.</p></div>
+      <div><h3>신뢰</h3><p>조경 설계·시공·관리 경험과 개인, 식물원, 공공기관에 납품한 수많은 실적이 파인가든의 책임감을 보여 줍니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">주문부터 설치까지</h2>
+        <p class="sec-lead">상담에서 납품까지 다섯 단계로 진행합니다. 디자인 확정 후 소재에 따라 7~15일이면 받으실 수 있습니다.</p>
+      </div>
+      <a class="more" href="{{ base }}/process.html">제작안내</a>
+    </div>
+    {% include "_steps.html" %}
+  </div>
+</section>
+
+<section class="section band">
+  <div class="inner contact-band">
+    <div>
+      <h2 class="sec-title">어떤 안내판이 필요하신가요?</h2>
+      <p class="sec-lead">설치 장소와 대략의 수량만 알려 주셔도 됩니다. 꽃과 나무 이름을 모르셔도 수종 조사부터 도와 드립니다.</p>
+      <a class="tel" href="tel:{{ site.company.tel|replace('-', '') }}">{{ site.company.tel }}</a>
+      <div class="btns">
+        <a class="btn btn-primary" href="{{ base }}/contact.html">견적문의 남기기</a>
+        <a class="btn btn-line" href="mailto:{{ site.company.email }}">이메일 보내기</a>
+      </div>
+    </div>
+    <div>
+      <dl>
+        <dt>팩스</dt><dd>{{ site.company.fax }}</dd>
+        <dt>이메일</dt><dd>{{ site.company.email }}</dd>
+        <dt>주소</dt><dd>{{ site.company.address }}<br /><small style="color:var(--muted)">{{ site.company.directions }}</small></dd>
+      </dl>
+      <ul class="dl-list">
+        {% for d in downloads[:3] %}
+        <li><a href="{% if d.file %}{{ d.file }}{% else %}{{ base }}/downloads/{% endif %}"{% if d.file %} download{% endif %}><b>{{ d.title }}</b><span>{{ d.kind }}{% if not d.file %} 준비 중{% endif %}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
   </div>
 </section>
 {% endblock %}
@@ -55,16 +132,17 @@
 <script>
 (() => {
   const imgs = [...document.querySelectorAll('.hero-bg img')]; if (imgs.length < 2) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
   const ready = img => img.complete && img.naturalWidth ? Promise.resolve() : (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
   setInterval(async () => {
     const cur = imgs[i], n = (i + 1) % imgs.length, next = imgs[n];
-    await ready(next);                       // 다음 사진이 다 불러와진 뒤에 바꾸기
+    await ready(next);
     imgs.forEach(x => x.classList.remove('prev'));
-    cur.classList.remove('on'); cur.classList.add('prev');   // 이전 사진은 아래에 그대로 두고
-    next.classList.add('on');                // 새 사진만 위에서 서서히 나타나게
+    cur.classList.remove('on'); cur.classList.add('prev');
+    next.classList.add('on');
     i = n;
-  }, 5500);
+  }, 6000);
 })();
 </script>
 {% endblock %}

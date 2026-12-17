@@ -5,6 +5,6 @@ sub: 종합안내판
 size: 800 × 2200 mm
 material: ''
 image: /uploads/products/is-9.jpg
-old_images:
-- 2015/02/TS-25-1.jpg
+images:
+- /uploads/products/is-9-2.jpg
 ---

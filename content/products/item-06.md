@@ -5,6 +5,6 @@ sub: 아크릴표찰
 size: 16 × 220 mm
 material: ''
 image: /uploads/products/item-06.jpg
-old_images:
-- 2025/10/백새상세.jpg
+images:
+- /uploads/products/item-06-2.jpg
 ---

@@ -511,3 +511,27 @@ body { letter-spacing: -0.012em; }
   .smart-gallery { grid-template-columns: 1fr; }
   .contact-strip { flex-direction: column; padding: 16px 18px; }
 }
+
+/* 하위 페이지 타이틀 배너: 사진 대신 단정한 색 띠 */
+.banner { position: relative; overflow: hidden; background: var(--hero); color: #fff; }
+.banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--leaf), rgba(78,138,123,0)); }
+.banner-mark { position: absolute; right: max(24px, calc((100% - var(--w)) / 2 - 40px)); top: 50%; width: 220px; transform: translateY(-50%); }
+.banner-mark path { fill: rgba(255,255,255,.06); } .banner-mark .l { fill: rgba(143,194,180,.18); }
+.banner-in { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 52px 0 46px; }
+.banner .eyebrow { color: #9CC7BB; }
+.banner h1 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: #fff; margin: 6px 0 8px; letter-spacing: -0.03em; }
+.banner-text p:last-child { color: #C6DAD4; font-size: 16px; }
+.banner-stats { display: flex; gap: 12px; margin: 0 260px 0 0; }
+.banner-stats div { min-width: 112px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(255,255,255,.04); }
+.banner-stats dt { font-size: 12.5px; color: #9CC7BB; }
+.banner-stats dd { margin: 2px 0 0; font-size: 26px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.banner-stats small { font-size: 14px; font-weight: 500; margin-left: 3px; color: #C6DAD4; }
+@media (max-width: 1100px) { .banner-stats { margin-right: 0; } .banner-mark { width: 160px; right: -20px; } }
+@media (max-width: 640px) {
+  .banner-in { flex-direction: column; align-items: flex-start; gap: 18px; padding: 36px 0 30px; }
+  .banner-stats div { min-width: 0; padding: 10px 14px; } .banner-stats dd { font-size: 21px; }
+  .banner-mark { width: 130px; top: 34%; }
+}
+@media (max-width: 960px) { .side, .side-subs { min-width: 0; max-width: 100%; } .side-subs { flex-wrap: nowrap; -webkit-overflow-scrolling: touch; } .list-layout { grid-template-columns: minmax(0, 1fr); } }
+.pager { flex-wrap: wrap; }
+@media (max-width: 640px) { .pager button { min-width: 34px; height: 36px; } }

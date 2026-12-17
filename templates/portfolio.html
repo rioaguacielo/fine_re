@@ -1,8 +1,19 @@
 {% extends "base.html" %}
 {% block title %}포트폴리오 | {% endblock %}
 {% block main %}
-<section class="sub-hero"{% if hero %} style="--bg:url('{{ hero[0].image }}')"{% endif %}>
-  <div class="inner"><p class="eyebrow">PORTFOLIO</p><h1>포트폴리오</h1><p>공원·수목원·식물원·공공기관에 설치한 파인가든의 작업입니다.</p></div>
+<section class="banner">
+  <svg class="banner-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 93V37C8 19 20 6 38 6H93C81 13 63 15.5 42 15.5C27 15.5 19 23 19 37V82H64C74.5 82 82 74.5 82 64V40H42V71H31V38C31 33 34 29 39 29H93V64C93 81 81 93 64 93Z"/><path d="M42 51H71V55.5C71 58.5 68.5 61 65.5 61H42Z"/><path class="l" d="M26.5 37C29.5 25 43.5 20.5 61 19C75 17.8 85 13.5 93 6C88 18.5 76 25 59 26.3C43 27.5 33 30 26.5 37Z"/></svg>
+  <div class="inner banner-in">
+    <div class="banner-text">
+      <p class="eyebrow">PORTFOLIO</p>
+      <h1>포트폴리오</h1>
+      <p>공원·수목원·식물원·공공기관에 설치한 파인가든의 작업입니다.</p>
+    </div>
+    <dl class="banner-stats">
+      <div><dt>작업 사진</dt><dd>{{ portfolio|length }}<small>건</small></dd></div>
+      <div><dt>분류</dt><dd>{{ categories|length }}<small>가지</small></dd></div>
+    </dl>
+  </div>
 </section>
 <section class="section">
   <div class="inner">

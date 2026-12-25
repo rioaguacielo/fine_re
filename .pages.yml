@@ -107,6 +107,10 @@ content:
         label: 납품처
         type: string
         required: true
+      - name: order
+        label: 표시 순서
+        type: number
+        description: "작은 숫자가 앞에 나옵니다. 비워 두면 맨 앞에 나옵니다."
       - name: category
         label: 분류
         type: select

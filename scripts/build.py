@@ -146,8 +146,11 @@ def load_cases(site, base):
             "image": image,
             "html": html,
             "url": f"{base}/portfolio/{f.stem}/",
+            "order": int(meta.get("order") or 0),
         })
+    # 새로 올린 사례(순서 없음)가 먼저, 그다음 order 값 순서
     items.sort(key=lambda p: p["date"], reverse=True)
+    items.sort(key=lambda p: p["order"])
     return items
 
 
@@ -191,14 +194,13 @@ def main():
     if len(hero) < 5:
         hero += [p for p in products if p["image"] and p not in hero][: 5 - len(hero)]
 
-    # 포트폴리오: 납품사례가 아직 없으면 제품 사진으로 채웁니다.
-    portfolio = [{**c, "en": cat_by_name.get(c["category"], {}).get("en", "PROJECT")} for c in cases]
+    # 포트폴리오: 위에는 납품사례, 아래에는 제품 사진을 함께 보여 줍니다.
+    portfolio = [{**c, "en": cat_by_name.get(c["category"], {}).get("en", "PROJECT"), "kind": "case"} for c in cases]
     portfolio_is_fallback = not portfolio
-    if portfolio_is_fallback:
-        for p in products:
-            if p["image"]:
-                portfolio.append({"title": p["title"], "category": p["category"], "place": p["place"] or (p["sub"] if p["sub"] != p["title"] else p["category"]),
-                                  "image": p["image"], "url": p["url"], "en": cat_by_name.get(p["category"], {}).get("en", "")})
+    for p in products:
+        if p["image"]:
+            portfolio.append({"title": p["title"], "category": p["category"], "place": p["place"] or (p["sub"] if p["sub"] != p["title"] else p["category"]),
+                              "image": p["image"], "url": p["url"], "en": cat_by_name.get(p["category"], {}).get("en", ""), "kind": "product"})
     downloads = load_downloads(base)
     common = {"site": site, "hero": hero, "hero_image": url_of(site.get("hero_image"), base), "has_logo": (ROOT / "images" / "logo.png").exists(), "base": base, "build_id": build_id, "categories": categories,
               "products": products, "cases": cases, "year": dt.datetime.now(KST).year,
